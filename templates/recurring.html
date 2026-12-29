@@ -4,15 +4,39 @@
 <head>
     <title>Recurring entries — Budget Tracker</title>
     {{template "head.html" .}}
+    <style>
+      body.recurring-page { --brand:#022a5b; --brand-ink:#022a5b; --brand-soft:#e8eef6; --navy:#022a5b; padding-top:0; background:#fff; }
+      :root.dark body.recurring-page { --brand:#6eb0ff; --brand-ink:#9ccaff; --brand-soft:#12294a; --navy:#9ccaff; background:#08100d; }
+      body.recurring-page .topbar { display:none; }
+      body.recurring-page .s-head { display:flex; align-items:center; gap:20px; padding:6px 0 14px; }
+      body.recurring-page .s-head a { display:grid; place-items:center; width:40px; height:40px; margin-left:-6px; color:var(--navy); }
+      body.recurring-page .s-head svg { width:28px; height:28px; }
+      body.recurring-page .s-head h1 { font-size:22px; font-weight:600; color:var(--navy); }
+      body.recurring-page .s-sub { margin-bottom:18px; font-size:13.5px; color:var(--ink-muted); }
+      body.recurring-page .card { padding:20px 18px; border-radius:24px; box-shadow:0 4px 16px -4px rgba(15,29,60,.18); }
+      body.recurring-page .input { width:100%; min-height:54px; border-radius:14px; }
+      body.recurring-page .auth-field { margin-bottom:16px; }
+      body.recurring-page .btn.btn-primary, :root.dark body.recurring-page .btn.btn-primary { min-height:56px; border-radius:999px; background:#022a5b; color:#fff; box-shadow:none; }
+      :root.dark body.recurring-page .btn.btn-primary { background:#1b4a8c; }
+      body.recurring-page .expense-list { display:grid; gap:12px; padding:0; border:0; background:none; box-shadow:none; }
+      body.recurring-page .expense-list .expense-row { flex-wrap:wrap; padding:16px 14px; border:1px solid var(--line); border-radius:20px; box-shadow:0 4px 14px -6px rgba(15,29,60,.18); }
+      body.recurring-page .expense-icon { border-radius:50%; }
+      body.recurring-page .note { margin:14px 4px; }
+      body.recurring-page .expense-actions { display:flex; justify-content:flex-end; align-items:center; gap:10px; width:100%; }
+      body.recurring-page .expense-actions .btn-soft { min-height:40px; padding:0 20px; border-radius:999px; background:var(--brand-soft); color:var(--navy); border-color:transparent; }
+      body.recurring-page .r-add summary { display:flex; align-items:center; justify-content:space-between; min-height:40px; cursor:pointer; list-style:none; font-size:16px; font-weight:700; color:var(--navy); }
+      body.recurring-page .r-add summary::-webkit-details-marker { display:none; }
+      body.recurring-page .r-add summary::after { content:"+"; font-size:26px; font-weight:400; }
+      body.recurring-page .r-add[open] summary::after { content:"−"; }
+      body.recurring-page .r-add[open] summary { margin-bottom:14px; }
+    </style>
 </head>
 <body class="has-chrome no-fab recurring-page">
     {{template "nav.html" .}}
 
     <main class="app-main">
-        <div class="page-head">
-            <h3 class="page-title">Recurring entries</h3>
-            <p class="page-sub">Rent, salary and subscriptions are added for you on the day they are due.</p>
-        </div>
+        <div class="s-head"><a href="/" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></a><h1>Recurring</h1></div>
+        <p class="s-sub">Rent, salary and subscriptions are added for you on the day they are due.</p>
 
         {{if .Error}}
         <div class="alert alert-over mb-4" role="alert">
@@ -57,8 +81,8 @@
         </div>
         {{end}}
 
-        <section class="card" aria-labelledby="new-rule-title">
-            <h2 class="card-title" id="new-rule-title" style="margin-bottom:16px;">Add a recurring entry</h2>
+        <details class="card r-add"{{if or .Error .Form.Description (not .Rules)}} open{{end}}>
+            <summary id="new-rule-title">Add a recurring entry</summary>
             <form action="/recurring/create" method="POST">
                 <div class="auth-field">
                     <label class="label" for="r-kind">Type</label>
@@ -100,7 +124,7 @@
                 </div>
                 <button type="submit" class="btn btn-primary btn-block">Add recurring entry</button>
             </form>
-        </section>
+        </details>
     </main>
     {{if .DeletedID}}
     <template id="undo-template">

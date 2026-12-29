@@ -5,6 +5,23 @@
   and its modal, and the toast host.
 */}}
 
+<style>
+  body nav.tabbar .nav-item[aria-current="page"], body nav.tabbar .nav-item.is-active { background:#e8eef6; color:#022a5b; }
+  :root.dark body nav.tabbar .nav-item[aria-current="page"], :root.dark body nav.tabbar .nav-item.is-active { background:#12294a; color:#9ccaff; }
+  body .fab, :root.dark body .fab { background:#022a5b; color:#fff; box-shadow:0 14px 28px -10px rgba(2,42,91,.6); }
+  body .expense-row { border-radius:18px; }
+  body .expense-icon { border-radius:50%; }
+  #add-modal .modal-panel { border-radius:28px 28px 0 0; }
+  @media (min-width:700px) { #add-modal .modal-panel { border-radius:28px; } }
+  #add-modal .modal-title { color:#022a5b; }
+  #add-modal .input { min-height:52px; border-radius:14px; }
+  #add-modal .segmented-btn { min-height:48px; }
+  #add-modal .segmented-btn.is-active { background:#022a5b; border-color:#022a5b; color:#fff; }
+  #add-modal .btn-primary { min-height:54px; border-radius:999px; background:#022a5b; color:#fff; box-shadow:none; }
+  :root.dark #add-modal .modal-title { color:#9ccaff; }
+  :root.dark #add-modal .btn-primary, :root.dark #add-modal .segmented-btn.is-active { background:#1b4a8c; border-color:#1b4a8c; }
+</style>
+
 {{if .Username}}
 <header class="topbar">
   <a href="/" class="topbar-brand">

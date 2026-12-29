@@ -316,17 +316,35 @@
             border: 1px solid var(--line);
         }
         .save-bar .btn { box-shadow: 0 4px 12px -4px #4f46e566; }
+
+        /* ---------- List layout ---------- */
+        body.settings-page { --brand:#022a5b; --brand-ink:#022a5b; --brand-soft:#e8eef6; --navy:#022a5b; --canvas:#ffffff; padding-top:0; background:var(--canvas); }
+        :root.dark body.settings-page { --brand:#6eb0ff; --brand-ink:#9ccaff; --brand-soft:#12294a; --navy:#9ccaff; --canvas:#08100d; }
+        body.settings-page .topbar { display:none; }
+        .s-head { display:flex; align-items:center; gap:24px; padding:6px 0 18px; }
+        .s-head a { display:grid; place-items:center; width:40px; height:40px; margin-left:-6px; color:var(--navy); }
+        .s-head svg { width:28px; height:28px; }
+        .s-head h1 { font-size:22px; font-weight:600; color:var(--navy); }
+        .s-title { font-size:19px; font-weight:700; margin:22px 6px 10px; }
+        .s-card { border:1px solid var(--line); border-radius:22px; background:var(--surface); overflow:hidden; margin-bottom:14px; }
+        body.settings-page .s-row { display:flex; align-items:center; gap:16px; width:100%; min-height:56px; box-sizing:border-box; padding:12px 18px; border:0; background:none; color:var(--navy); font-size:15px; text-align:left; text-decoration:none; list-style:none; cursor:pointer; }
+        .s-row::-webkit-details-marker { display:none; }
+        .s-ic { display:grid; place-items:center; flex:none; width:32px; height:32px; border-radius:10px; background:var(--brand-soft); }
+        .s-ic svg { width:19px; height:19px; }
+        .s-label { flex:1; }
+        .s-value { font-size:14px; color:var(--ink-muted); }
+        .s-chev { flex:none; width:18px; height:18px; color:var(--ink-faint); transition:transform .15s; }
+        .s-item[open] .s-chev { transform:rotate(90deg); }
+        .s-body { padding:4px 18px 18px; }
+        body.settings-page .save-bar .btn-primary { min-height:56px; border-radius:999px; background:#022a5b; color:#fff; box-shadow:none; }
+        body.settings-page .save-bar { border:0; padding:0; background:transparent; backdrop-filter:none; -webkit-backdrop-filter:none; }
     </style>
 </head>
 <body class="has-chrome no-fab settings-page">
     {{template "nav.html" .}}
 
     <main class="app-main">
-
-        <div class="page-head">
-            <h3 class="page-title">Settings</h3>
-            <p class="page-sub">Your budget, appearance, data and account</p>
-        </div>
+        <div class="s-head"><a href="/" aria-label="Back to home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></a><h1>Settings</h1></div>
 
         {{/* Signed-in account */}}
         {{if .Username}}
@@ -343,20 +361,12 @@
         </section>
         {{end}}
 
-        <form action="/settings/saved" method="POST">
-
-            {{/* ---------- BUDGET ---------- */}}
-            <div class="settings-section-head">
-                <span class="settings-section-icon">
-                    <svg aria-hidden="true"><use href="/static/icons.svg?v=7#wallet"/></svg>
-                </span>
-                <div>
-                    <div class="settings-section-title">Budget</div>
-                    <div class="settings-section-sub">Limits, currency and categories</div>
-                </div>
-            </div>
-
-            <section class="settings-card">
+        <form action="/settings/saved" method="POST" id="settings-form">
+            <h2 class="s-title">Budget Preferences</h2>
+            <div class="s-card">
+                <details class="s-item">
+                    <summary class="s-row"><span class="s-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M16 13h2M5 6l11-3v3"/></svg></span><span class="s-label">Monthly Budget</span><span class="s-value">{{if not .BudgetLimit}}Not set{{end}}</span><svg class="s-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary>
+                    <div class="s-body">
                 <div class="settings-card-head">
                     <div>
                         <label class="settings-card-label" for="budget">Monthly budget limit</label>
@@ -367,9 +377,11 @@
                        id="budget" name="budget" placeholder="0.00"
                        value="{{if .BudgetLimit}}{{printf "%.2f" .BudgetLimit}}{{end}}"
                        class="input">
-            </section>
-
-            <section class="settings-card">
+            </div>
+                </details>
+                <details class="s-item">
+                    <summary class="s-row"><span class="s-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg></span><span class="s-label">Currency</span><span class="s-value">{{.CurrencySymbol}}</span><svg class="s-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary>
+                    <div class="s-body">
                 <div class="settings-card-head">
                     <div>
                         <label class="settings-card-label" for="currency">Currency</label>
@@ -387,9 +399,11 @@
                 <p class="hint mt-2">
                     Amounts will look like <span class="figure figure-sm">{{money .CurrencySymbol 1200}}</span>.
                 </p>
-            </section>
-
-            <section class="settings-card">
+            </div>
+                </details>
+                <details class="s-item">
+                    <summary class="s-row"><span class="s-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1"/></svg></span><span class="s-label">Categories</span><svg class="s-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary>
+                    <div class="s-body">
                 <div class="settings-card-head">
                     <div>
                         <div class="settings-card-label" id="categories-label">Categories</div>
@@ -497,20 +511,11 @@
                     syncChips();
                 })();
                 </script>
-            </section>
-
-            {{/* ---------- APPEARANCE ---------- */}}
-            <div class="settings-section-head">
-                <span class="settings-section-icon">
-                    <svg aria-hidden="true"><use href="/static/icons.svg?v=7#sun"/></svg>
-                </span>
-                <div>
-                    <div class="settings-section-title">Appearance</div>
-                    <div class="settings-section-sub">How the app looks on this device</div>
-                </div>
             </div>
-
-            <section class="settings-card">
+                </details>
+                <details class="s-item">
+                    <summary class="s-row"><span class="s-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v16a8 8 0 0 0 0-16z" fill="currentColor"/></svg></span><span class="s-label">Themes</span><svg class="s-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary>
+                    <div class="s-body">
                 <div class="settings-card-head">
                     <div>
                         <div class="settings-card-label" id="appearance-label">Theme</div>
@@ -554,27 +559,17 @@
                         <span>System</span>
                     </button>
                 </div>
-            </section>
-
-            <div class="save-bar">
-                <button type="submit" class="btn btn-primary btn-block">
-                    <svg class="icon" aria-hidden="true"><use href="/static/icons.svg?v=7#check"/></svg>
-                    Save settings
-                </button>
             </div>
+                </details>
+            </div>
+            <div class="save-bar"><button type="submit" class="btn btn-primary btn-block">Save settings</button></div>
         </form>
 
-        {{/* ---------- PASSKEYS ---------- */}}
-        <div class="settings-section-head">
-            <span class="settings-section-icon">
-                <svg aria-hidden="true"><use href="/static/icons.svg?v=7#settings"/></svg>
-            </span>
-            <div>
-                <div class="settings-section-title">Face id or finger print sign-in</div>
-                <div class="settings-section-sub">Use your fingerprint, face or device PIN</div>
-            </div>
-        </div>
-        <section class="settings-card">
+        <h2 class="s-title">App &amp; Security Preferences</h2>
+        <div class="s-card">
+                <details class="s-item">
+                    <summary class="s-row"><span class="s-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 5 3 8 7 10 4-2 7-5 7-10V6z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="s-label">Fingerprint / Face ID</span><svg class="s-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary>
+                    <div class="s-body">
             <p class="settings-card-hint" style="margin:0 0 12px;">
                 Add a passkey on each device you use. Your password keeps working as a backup.
             </p>
@@ -583,75 +578,40 @@
             <form action="/passkeys/remove-all" method="POST" style="margin-top:8px;">
                 <button type="submit" class="btn btn-soft btn-sm">Remove all my passkeys</button>
             </form>
-        </section>
-        <script src="/static/passkeys.js?v=1" defer></script>
-
-        {{/* ---------- DATA ---------- */}}
-        <div class="settings-section-head">
-            <span class="settings-section-icon">
-                <svg aria-hidden="true"><use href="/static/icons.svg?v=7#archive"/></svg>
-            </span>
-            <div>
-                <div class="settings-section-title">Your data</div>
-                <div class="settings-section-sub">Export and backups</div>
-            </div>
+        </div>
+                </details>
+                <a class="s-row" href="/account/change-password"><span class="s-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="s-label">Change Password</span><svg class="s-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+                <a class="s-row" href="/notifications"><span class="s-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></span><span class="s-label">Messages</span><svg class="s-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+                <a class="s-row" href="/recurring"><span class="s-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg></span><span class="s-label">Recurring Entries</span><svg class="s-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+                <a class="s-row" href="/export"><span class="s-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-4-4 4 4 4-4M5 20h14"/></svg></span><span class="s-label">Export Data</span><svg class="s-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
         </div>
 
-        <a href="/export" class="card link-card mb-4">
-            <span class="tile">
-                <svg class="icon" aria-hidden="true"><use href="/static/icons.svg?v=7#export"/></svg>
-            </span>
-            <span class="link-card-body">
-                <span class="link-card-title">Export</span>
-                <span class="link-card-desc">Download a month of entries</span>
-            </span>
-            <svg class="icon trailing-icon" aria-hidden="true"><use href="/static/icons.svg?v=7#chevron-right"/></svg>
-        </a>
-
-        <a href="/recurring" class="card link-card mb-4">
-            <span class="tile">
-                <svg class="icon" aria-hidden="true"><use href="/static/icons.svg?v=7#calendar"/></svg>
-            </span>
-            <span class="link-card-body">
-                <span class="link-card-title">Recurring entries</span>
-                <span class="link-card-desc">Rent, salary and subscriptions, added automatically</span>
-            </span>
-            <svg class="icon trailing-icon" aria-hidden="true"><use href="/static/icons.svg?v=7#chevron-right"/></svg>
-        </a>
-
-        {{/* ---------- ACCOUNT ---------- */}}
-        <div class="settings-section-head">
-            <span class="settings-section-icon">
-                <svg aria-hidden="true"><use href="/static/icons.svg?v=7#settings"/></svg>
-            </span>
-            <div>
-                <div class="settings-section-title">Account</div>
-                <div class="settings-section-sub">Password and sign-out</div>
-            </div>
+        <h2 class="s-title">Help &amp; Information</h2>
+        <div class="s-card">
+                <a class="s-row" href="/support"><span class="s-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="4" height="6" rx="2"/><rect x="17" y="13" width="4" height="6" rx="2"/></svg></span><span class="s-label">Support Center</span><svg class="s-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+                <a class="s-row" href="/help"><span class="s-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.8.4-1 1-1 1.7M12 17h.01"/></svg></span><span class="s-label">Help</span><svg class="s-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+                <a class="s-row" href="/terms"><span class="s-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/></svg></span><span class="s-label">Terms</span><svg class="s-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
         </div>
 
-        <a href="/account/change-password" class="card link-card mb-4">
-            <span class="tile">
-                <svg class="icon" aria-hidden="true"><use href="/static/icons.svg?v=7#settings"/></svg>
-            </span>
-            <span class="link-card-body">
-                <span class="link-card-title">Change password</span>
-                <span class="link-card-desc">Signs you out on your other devices</span>
-            </span>
-            <svg class="icon trailing-icon" aria-hidden="true"><use href="/static/icons.svg?v=7#chevron-right"/></svg>
-        </a>
+        <div class="s-card">
+                <a class="s-row" href="/support"><span class="s-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6m0-6-6 6"/></svg></span><span class="s-label">Close Account</span><svg class="s-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+        </div>
 
-        <form action="/logout" method="POST">
-            <button type="submit" class="btn btn-soft btn-block">
-                <svg class="icon" aria-hidden="true"><use href="/static/icons.svg?v=7#logout"/></svg>
-                Log out{{if .Username}} ({{.Username}}){{end}}
-            </button>
+        <form action="/logout" method="POST" class="s-card">
+            <button type="submit" class="s-row"><span class="s-label">Sign Out</span><span class="s-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4H5v16h5M14 8l4 4-4 4M9 12h9"/></svg></span></button>
         </form>
 
-        <p class="note mt-8" style="color: var(--ink-faint); text-align: center;">
-            Budget Tracker v{{.Version}}
-        </p>
+        <p class="note mt-8" style="color: var(--ink-faint); text-align: center;">Version {{.Version}}</p>
     </main>
+
+    <script src="/static/passkeys.js?v=1" defer></script>
+    <script>
+    /* A bad value inside a closed row would block saving with no visible reason, so open that row. */
+    document.getElementById('settings-form').addEventListener('invalid', function (e) {
+        var row = e.target.closest('details');
+        if (row) row.open = true;
+    }, true);
+    </script>
 
     <template id="category-row-template">
         <div class="cat-row">

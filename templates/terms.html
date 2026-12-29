@@ -132,16 +132,28 @@
       }
       .legal-back-top:hover { color: var(--brand-ink); }
     </style>
+    <style>
+      /* ---------- Shared navy look ---------- */
+      body.terms-page { --brand:#022a5b; --brand-ink:#022a5b; --brand-soft:#e8eef6; --navy:#022a5b; --canvas:#ffffff; padding-top:0; background:var(--canvas); }
+      :root.dark body.terms-page { --brand:#6eb0ff; --brand-ink:#9ccaff; --brand-soft:#12294a; --navy:#9ccaff; --canvas:#08100d; }
+      body.terms-page .topbar { display:none; }
+      body.terms-page .s-head { display:flex; align-items:center; gap:24px; padding:6px 0 18px; }
+      body.terms-page .s-head a { display:grid; place-items:center; width:40px; height:40px; margin-left:-6px; color:var(--navy); }
+      body.terms-page .s-head svg { width:28px; height:28px; }
+      body.terms-page .s-head h1 { font-size:22px; font-weight:600; color:var(--navy); }
+      body.terms-page .card, body.terms-page .step, body.terms-page .feature-card { border-radius:24px; box-shadow:0 4px 16px -4px rgba(15,29,60,.18); }
+      body.terms-page .btn { border-radius:999px; min-height:56px; }
+      body.terms-page .btn-primary { background:#022a5b; color:#fff; box-shadow:none; }
+      body.terms-page .fab { background:#022a5b; color:#fff; box-shadow:none; }
+      body.terms-page .brand-mark, body.terms-page .step-num, body.terms-page .legal-section-num { background:#022a5b; color:#fff; }
+      body.terms-page .legal-toc, body.terms-page .legal-section { border-radius:22px; }
+      body.terms-page .legal-back-top { color:var(--navy); }
+    </style>
 </head>
 <body class="terms-page">
     <main class="legal-shell">
 
-        <a href="/register" class="legal-back">← Back to sign up</a>
-
-        <div class="auth-brand">
-            <span class="brand-mark" aria-hidden="true">₦</span>
-            Budget Tracker
-        </div>
+        <div class="s-head"><a href="/register" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></a><h1>Terms</h1></div>
 
         <div class="page-head">
             <h2 class="page-title">Terms and Conditions</h2>

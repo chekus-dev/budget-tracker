@@ -5,6 +5,35 @@
     <title>Welcome — Budget Tracker</title>
     {{template "head.html" .}}
     <link rel="stylesheet" href="/static/css/welcome.css?v=4">
+    <style>
+      body.welcome-page { --brand:#022a5b; --brand-ink:#022a5b; --brand-soft:#e8eef6; }
+      :root.dark body.welcome-page { --brand:#6eb0ff; --brand-ink:#9ccaff; --brand-soft:#12294a; }
+      body.welcome-page .welcome-intro { background:linear-gradient(160deg,#0f5cad 0%,#06305f 60%,#021c3f 100%); color:#fff; }
+      body.welcome-page .welcome-intro::after { border-color:rgba(255,255,255,.1); box-shadow:0 0 0 52px rgba(255,255,255,.025), 0 0 0 105px rgba(255,255,255,.02); }
+      body.welcome-page .welcome-brand-mark { background:#fff; color:#022a5b; border-radius:50%; }
+      body.welcome-page .welcome-kicker, body.welcome-page .welcome-lead, body.welcome-page .welcome-benefits, body.welcome-page .preview-caption, body.welcome-page .preview-bottom small, body.welcome-page .stat-card .stat-label, body.welcome-page .stat-card small { color:rgba(255,255,255,.82); }
+      body.welcome-page .welcome-kicker > span { background:#f2bd30; box-shadow:0 0 0 4px rgba(242,189,48,.2); }
+      body.welcome-page .welcome-message h1 em, body.welcome-page .welcome-benefits li span, body.welcome-page .preview-arrow { color:#f2bd30; }
+      body.welcome-page .preview-placeholder b { background:linear-gradient(180deg,#ffd666,#f2bd30); }
+      body.welcome-page .preview-avatar { color:#f2bd30; background:rgba(255,255,255,.14); }
+      body.welcome-page .welcome-setup { background:var(--canvas,#f7f8fa); }
+      body.welcome-page .welcome-setup .auth-card { padding:24px 20px; border-radius:28px; background:var(--surface); box-shadow:0 8px 30px -12px rgba(15,29,60,.25); }
+      body.welcome-page .welcome-setup .auth-title { color:var(--brand-ink); }
+      body.welcome-page .wizard-step.is-done .wizard-dot, body.welcome-page .wizard-step.is-now .wizard-dot { background:var(--brand); }
+      body.welcome-page .wizard-step.is-now .wizard-label { color:var(--brand-ink); }
+      body.welcome-page .welcome-setup .input { min-height:54px; border-radius:14px; }
+      body.welcome-page .welcome-setup .wizard-actions .btn { min-height:54px; border-radius:999px; }
+      body.welcome-page .welcome-setup .btn.btn-primary, :root.dark body.welcome-page .welcome-setup .btn.btn-primary { background:#022a5b; color:#fff; box-shadow:none; }
+      :root.dark body.welcome-page .welcome-setup .btn.btn-primary { background:#1b4a8c; }
+      body.welcome-page .welcome-setup .btn-soft { background:var(--brand-soft); color:var(--brand-ink); border-color:transparent; }
+      @media (max-width:760px) {
+        body.welcome-page .welcome-intro { padding-bottom:44px; border-radius:0 0 32px 32px; }
+        body.welcome-page .welcome-message { margin-top:22px; }
+        body.welcome-page .welcome-message h1 { font-size:38px; }
+        body.welcome-page .welcome-stat-grid, body.welcome-page .welcome-benefits, body.welcome-page .welcome-footer-row { display:none; }
+        body.welcome-page .welcome-setup { min-height:0; padding:0 14px 28px; margin-top:-24px; background:transparent; position:relative; z-index:2; }
+      }
+    </style>
 </head>
 {{/*
   A focused first-run setup with no app navigation to distract from the steps.

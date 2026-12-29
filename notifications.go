@@ -92,8 +92,8 @@ func adminSendMessageHandler(w http.ResponseWriter, r *http.Request) {
 	if len(subject) > 200 {
 		subject = subject[:200]
 	}
-	if len(body) > 4000 {
-		body = body[:4000]
+	if len(body) > 5050 {
+		body = body[:5050]
 	}
 
 	if _, err := db.Exec(`

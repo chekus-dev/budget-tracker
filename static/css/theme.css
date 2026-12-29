@@ -586,3 +586,17 @@ body .cat-icon-box[style*="--cat"] svg { color: #fff; }
 @media (prefers-reduced-motion: reduce) {
   body nav.tabbar { transition: none; }
 }
+
+/* Navy header */
+body[class] .brand-mark, body[class] .trend-avatar { background:#022a5b; color:#fff; }
+body.home-page .trend-account-name { color:#022a5b; }
+:root.dark body.home-page .trend-account-name { color:#9ccaff; }
+
+@media (min-width:1024px) {
+  body .account-trigger .trend-account-name { color:#b7791f !important; -webkit-text-fill-color:#b7791f !important; }
+  :root.dark body .account-trigger .trend-account-name { color:#f2bd30 !important; -webkit-text-fill-color:#f2bd30 !important; }
+}
+
+@media (max-width:1023px) {
+  body .account-trigger .trend-account-name { color:#f2bd30 !important; -webkit-text-fill-color:#f2bd30 !important; }
+}

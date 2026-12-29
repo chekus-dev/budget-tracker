@@ -2,69 +2,69 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <title>Messages — Budget Tracker</title>
+    <title>Notifications — Budget Tracker</title>
     {{template "head.html" .}}
+    <style>
+      body.notifications-page { --navy:#022a5b; --brand:#022a5b; --n-bg:#fff; --n-card:#fff; padding-top:0; background:var(--n-bg); }
+      :root.dark body.notifications-page { --navy:#9ccaff; --brand:#6eb0ff; --n-bg:#08100d; --n-card:#111a22; }
+      body.notifications-page .topbar { display:none; }
+      body.notifications-page .n-back { display:grid; place-items:center; width:44px; height:44px; margin-left:-10px; color:var(--ink); }
+      body.notifications-page .n-back svg { width:28px; height:28px; }
+      body.notifications-page .n-title { margin:12px 0 4px; font-size:30px; font-weight:800; letter-spacing:-.02em; color:var(--ink); }
+      body.notifications-page .n-sub { font-size:13px; color:var(--ink-muted); }
+      body.notifications-page .n-all { display:flex; justify-content:flex-end; margin-top:8px; }
+      body.notifications-page .n-link { min-height:40px; border:0; background:none; font-size:14px; font-weight:600; color:var(--navy); cursor:pointer; }
+      body.notifications-page .n-list { display:grid; gap:14px; margin-top:18px; }
+      body.notifications-page .n-card { padding:20px 18px 14px; border-radius:14px; background:var(--n-card); box-shadow:0 2px 10px rgba(15,29,60,.14); }
+      body.notifications-page .n-card h2 { display:flex; align-items:center; gap:8px; margin:0 0 8px; font-size:17px; font-weight:700; color:var(--ink); }
+      body.notifications-page .n-dot { flex:none; width:9px; height:9px; border-radius:50%; background:#f2bd30; }
+      body.notifications-page .n-body { font-size:14.5px; line-height:1.55; white-space:pre-wrap; overflow-wrap:anywhere; color:var(--ink); }
+      body.notifications-page .n-foot { display:flex; align-items:center; justify-content:space-between; gap:10px; min-height:40px; margin-top:8px; }
+      body.notifications-page .n-foot form { margin:0; }
+      body.notifications-page .n-when { margin-left:auto; text-align:right; font-size:12.5px; color:var(--ink-muted); }
+    </style>
 </head>
 <body class="has-chrome no-fab notifications-page">
     {{template "nav.html" .}}
 
     <main class="app-main">
 
-        <div class="page-head">
-            <h3 class="page-title">Messages</h3>
-            <p class="page-sub">
-                {{if .UnreadCount}}
-                    You have {{.UnreadCount}} unread message{{if ne .UnreadCount 1}}s{{end}}.
-                {{else if .Messages}}
-                    You're all caught up.
-                {{else}}
-                    Messages from support will appear here.
-                {{end}}
-            </p>
-        </div>
+        <a class="n-back" href="/" aria-label="Back">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+        </a>
+        <h1 class="n-title">Notifications</h1>
 
         {{if .UnreadCount}}
-        <form method="POST" action="/notifications/all-read" style="margin-bottom:16px;">
-            <button type="submit" class="btn btn-soft btn-block">
-                <svg class="icon" aria-hidden="true"><use href="/static/icons.svg?v=7#check"/></svg>
-                Mark all as read
-            </button>
+        <p class="n-sub">You have {{.UnreadCount}} unread message{{if ne .UnreadCount 1}}s{{end}}.</p>
+        <form class="n-all" method="POST" action="/notifications/all-read">
+            <button type="submit" class="n-link">Mark all as read</button>
         </form>
         {{end}}
 
         {{if .Messages}}
-        <div class="stack">
+        <div class="n-list">
             {{range .Messages}}
-            <article class="card" style="{{if .Unread}}border-color:var(--brand);background:var(--brand-soft);{{end}}">
-                <header style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;">
-                    <h3 style="font-size:15px;font-weight:700;margin:0;">
-                        {{if .Subject}}{{.Subject}}{{else}}Message from {{.FromAdmin}}{{end}}
-                    </h3>
+            <article class="n-card">
+                <h2>
+                    {{if .Unread}}<span class="n-dot" role="img" aria-label="Unread"></span>{{end}}
+                    {{if .Subject}}{{.Subject}}{{else}}Message from {{.FromAdmin}}{{end}}
+                </h2>
+                <p class="n-body">{{.Body}}</p>
+                <footer class="n-foot">
                     {{if .Unread}}
-                    <span style="font-size:10px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:var(--brand);color:#fff;flex:none;">New</span>
-                    {{end}}
-                </header>
-                <p style="font-size:13.5px;line-height:1.55;white-space:pre-wrap;color:var(--ink);margin:0;">{{.Body}}</p>
-                <footer style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;">
-                    <span class="hint" style="margin:0;">From {{.FromAdmin}} · {{.When}}</span>
-                    {{if .Unread}}
-                    <form method="POST" action="/notifications/{{.ID}}/read" style="margin:0;">
-                        <button type="submit" class="btn btn-soft btn-sm">Mark as read</button>
+                    <form method="POST" action="/notifications/{{.ID}}/read">
+                        <button type="submit" class="n-link">Mark as read</button>
                     </form>
-                    {{else}}
-                    <span style="font-size:11px;color:var(--ink-muted);font-weight:600;text-transform:uppercase;letter-spacing:0.06em;">Read</span>
                     {{end}}
+                    <span class="n-when">{{.FromAdmin}} · {{.When}}</span>
                 </footer>
             </article>
             {{end}}
         </div>
         {{else}}
         <div class="empty">
-            <span class="empty-icon">
-                <svg class="icon icon-xl" aria-hidden="true"><use href="/static/icons.svg?v=7#bell"/></svg>
-            </span>
-            <p class="empty-title">No messages</p>
-            <p class="empty-sub">When support sends you a message, it'll show up here and a red badge will appear on the bell icon at the top.</p>
+            <p class="empty-title">No notifications</p>
+            <p class="empty-sub">Messages from support will show up here.</p>
         </div>
         {{end}}
 

@@ -40,7 +40,7 @@ func initWebAuthn() {
 	if origin == "" {
 		port := strings.TrimSpace(os.Getenv("PORT"))
 		if port == "" {
-			port = "4000"
+			port = "5050"
 		}
 		origin = "http://localhost:" + port
 	}

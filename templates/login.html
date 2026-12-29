@@ -33,6 +33,25 @@
       .password-toggle[data-state="visible"] .pw-eye-off { display: block; }
     </style>
 <script src="/static/passkeys.js?v=1" defer></script>
+    <style>
+      body.login-page { --brand:#022a5b; --brand-ink:#022a5b; --brand-soft:#e8eef6; }
+      :root.dark body.login-page { --brand:#6eb0ff; --brand-ink:#9ccaff; --brand-soft:#12294a; }
+      body.login-page .auth-shell { padding:28px 16px; background:linear-gradient(160deg,#0f5cad 0%,#06305f 55%,#021c3f 100%); }
+      body.login-page .auth-shell .auth-card { max-width:420px; padding:28px 22px; border:0; border-radius:28px; box-shadow:0 24px 50px -20px rgba(0,0,0,.55); }
+      body.login-page .auth-brand { flex-direction:column; gap:10px; margin-bottom:20px; font-size:14px; color:var(--brand-ink); }
+      body.login-page .auth-brand .brand-mark { display:grid; place-items:center; width:60px; height:60px; border-radius:50%; font-size:28px; background:#022a5b; color:#fff; }
+      body.login-page .auth-title { text-align:center; font-size:24px; color:var(--brand-ink); }
+      body.login-page .auth-sub { text-align:center; font-size:14px; }
+      body.login-page .auth-field { margin-bottom:16px; }
+      body.login-page .auth-shell .input { width:100%; min-height:54px; border-radius:14px; }
+      body.login-page .auth-shell .password-field .input { padding-right:52px; }
+      body.login-page .auth-shell .btn { width:100%; min-height:54px; border-radius:999px; }
+      body.login-page .auth-shell .btn.btn-primary, :root.dark body.login-page .auth-shell .btn.btn-primary { background:#022a5b; color:#fff; box-shadow:none; }
+      :root.dark body.login-page .auth-shell .btn.btn-primary { background:#1b4a8c; }
+      body.login-page .auth-shell .btn-soft { background:var(--brand-soft); color:var(--brand-ink); border-color:transparent; }
+      body.login-page .auth-foot a { color:var(--brand-ink); font-weight:600; }
+      body.login-page .auth-shell form.mt-4 { margin-top:10px; }
+    </style>
 </head>
 <body class="login-page">
     <main class="auth-shell">

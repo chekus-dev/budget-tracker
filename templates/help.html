@@ -83,14 +83,29 @@
       }
       .help-back-top:hover { color: var(--brand-ink); }
     </style>
+    <style>
+      /* ---------- Shared navy look ---------- */
+      body.help-page { --brand:#022a5b; --brand-ink:#022a5b; --brand-soft:#e8eef6; --navy:#022a5b; --canvas:#ffffff; padding-top:0; background:var(--canvas); }
+      :root.dark body.help-page { --brand:#6eb0ff; --brand-ink:#9ccaff; --brand-soft:#12294a; --navy:#9ccaff; --canvas:#08100d; }
+      body.help-page .topbar { display:none; }
+      body.help-page .s-head { display:flex; align-items:center; gap:24px; padding:6px 0 18px; }
+      body.help-page .s-head a { display:grid; place-items:center; width:40px; height:40px; margin-left:-6px; color:var(--navy); }
+      body.help-page .s-head svg { width:28px; height:28px; }
+      body.help-page .s-head h1 { font-size:22px; font-weight:600; color:var(--navy); }
+      body.help-page .card, body.help-page .step, body.help-page .feature-card { border-radius:24px; box-shadow:0 4px 16px -4px rgba(15,29,60,.18); }
+      body.help-page .btn { border-radius:999px; min-height:56px; }
+      body.help-page .btn-primary { background:#022a5b; color:#fff; box-shadow:none; }
+      body.help-page .fab { background:#022a5b; color:#fff; box-shadow:none; }
+      body.help-page .brand-mark, body.help-page .step-num, body.help-page .legal-section-num { background:#022a5b; color:#fff; }
+    </style>
 </head>
 <body class="has-chrome no-fab help-page">
     {{template "nav.html" .}}
 
     <main class="app-main">
 
+        <div class="s-head"><a href="/" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></a><h1>Help</h1></div>
         <div class="page-head">
-            <h3 class="page-title">Getting started</h3>
             <p class="page-sub">A quick tour — everything you need in five minutes.</p>
         </div>
 
@@ -128,8 +143,7 @@
                 <div class="step-body">
                     <div class="step-title">Log your first expense</div>
                     <p class="step-text">
-                        Tap the <strong>+ button</strong> at the bottom right of
-                        the home page. Add what you spent, an amount, and a category. That's
+                        Tap the <strong>+ button</strong> in the middle of the bottom bar on the home page. Add what you spent, an amount, and a category. That's
                         it — one entry, a second.
                     </p>
                 </div>
@@ -157,7 +171,7 @@
                         or set <a href="/goals">Goals</a> for things you want to
                         remember or save for.
                         Visit <a href="/recurring">Recurring entries</a> to log rent, salary, or
-                        anything that happens regularly, at the pull down shade. And <a href="/export">Export</a>
+                        anything that happens regularly. And <a href="/export">Export</a>
                         lets you download your data as CSV or PDF.
                     </p>
                 </div>
@@ -334,7 +348,7 @@
                 <details class="faq">
                     <summary>How do I hide my amounts?</summary>
                     <p class="note mt-2">
-                        Tap the eye icon at the top of any page. Your figures turn into dots
+                        Tap the eye icon at the top of the Home page. Your figures turn into dots
                         until you tap it again. They also hide on their own whenever you
                         switch to another app or tab, so nobody sees them over your shoulder.
                     </p>
@@ -343,8 +357,7 @@
                 <details class="faq">
                     <summary>Can rent or salary be added automatically?</summary>
                     <p class="note mt-2">
-                        Yes. Open the menu with your name at the top and choose
-                        <a href="/recurring">Recurring entries</a>. Add the amount, how often
+                        Yes. On the Home page, under Quick access, choose <a href="/recurring">Recurring</a>. Add the amount, how often
                         it repeats and the first date, and it is logged for you each time.
                         You can pause or delete it whenever you like.
                     </p>

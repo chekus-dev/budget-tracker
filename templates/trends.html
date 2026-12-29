@@ -318,14 +318,40 @@
             border-radius: 18px;
         }
     </style>
+    <style>
+      /* ---------- Shared navy look ---------- */
+      body.trends-page { --brand:#022a5b; --brand-ink:#022a5b; --brand-soft:#e8eef6; --navy:#022a5b; --canvas:#ffffff; padding-top:0; background:var(--canvas); }
+      :root.dark body.trends-page { --brand:#6eb0ff; --brand-ink:#9ccaff; --brand-soft:#12294a; --navy:#9ccaff; --canvas:#08100d; }
+      body.trends-page .topbar { display:none; }
+      body.trends-page .s-head { display:flex; align-items:center; gap:24px; padding:6px 0 18px; }
+      body.trends-page .s-head a { display:grid; place-items:center; width:40px; height:40px; margin-left:-6px; color:var(--navy); }
+      body.trends-page .s-head svg { width:28px; height:28px; }
+      body.trends-page .s-head h1 { font-size:22px; font-weight:600; color:var(--navy); }
+      body.trends-page .card, body.trends-page .step, body.trends-page .feature-card { border-radius:24px; box-shadow:0 4px 16px -4px rgba(15,29,60,.18); }
+      body.trends-page .btn { border-radius:999px; min-height:56px; }
+      body.trends-page .btn-primary { background:#022a5b; color:#fff; box-shadow:none; }
+      body.trends-page .fab { background:#022a5b; color:#fff; box-shadow:none; }
+      body.trends-page .brand-mark, body.trends-page .step-num, body.trends-page .legal-section-num { background:#022a5b; color:#fff; }
+      body.trends-page .trend-hero { border:0; border-radius:26px; background:#022a5b; color:#fff; }
+      body.trends-page .trend-hero::before { display:none; }
+      body.trends-page .trend-hero-eyebrow { color:rgba(255,255,255,.8); }
+      body.trends-page .trend-hero .trend-year { background:rgba(255,255,255,.14); border-color:rgba(255,255,255,.25); }
+      body.trends-page .trend-hero .trend-year-label, body.trends-page .trend-hero .trend-year-btn { color:#fff; }
+      body.trends-page .trend-hero .trend-year::after { background:#f2bd30; }
+      body.trends-page .trend-tab { min-height:52px; }
+      body.trends-page .trend-tab.is-active { background:#022a5b; border-color:#022a5b; color:#fff; box-shadow:none; }
+      body.trends-page .trend-stat, body.trends-page .trend-chart-card, body.trends-page .trend-list-card, body.trends-page .trend-summary { border-radius:22px; }
+      body.trends-page .trend-stat.is-primary { background:#022a5b; box-shadow:none; }
+      body.trends-page .trend-tile-0 { background:#022a5b; }
+    </style>
 </head>
 <body class="has-chrome no-fab trends-page">
     {{template "nav.html" .}}
 
     <main class="app-main">
 
+        <div class="s-head"><a href="/" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></a><h1>Trends</h1></div>
         <div class="page-head">
-            <h3 class="page-title">Trends</h3>
             <p class="page-sub">
                 {{if eq .View "balance"}}Income vs expenses, month by month
                 {{else if eq .View "target"}}How each month compared to your budget

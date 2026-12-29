@@ -4,14 +4,29 @@
 <head>
     <title>Export — Budget Tracker</title>
     {{template "head.html" .}}
+    <style>
+      /* ---------- Shared navy look ---------- */
+      body.export-page { --brand:#022a5b; --brand-ink:#022a5b; --brand-soft:#e8eef6; --navy:#022a5b; --canvas:#ffffff; padding-top:0; background:var(--canvas); }
+      :root.dark body.export-page { --brand:#6eb0ff; --brand-ink:#9ccaff; --brand-soft:#12294a; --navy:#9ccaff; --canvas:#08100d; }
+      body.export-page .topbar { display:none; }
+      body.export-page .s-head { display:flex; align-items:center; gap:24px; padding:6px 0 18px; }
+      body.export-page .s-head a { display:grid; place-items:center; width:40px; height:40px; margin-left:-6px; color:var(--navy); }
+      body.export-page .s-head svg { width:28px; height:28px; }
+      body.export-page .s-head h1 { font-size:22px; font-weight:600; color:var(--navy); }
+      body.export-page .card, body.export-page .step, body.export-page .feature-card { border-radius:24px; box-shadow:0 4px 16px -4px rgba(15,29,60,.18); }
+      body.export-page .btn { border-radius:999px; min-height:56px; }
+      body.export-page .btn-primary { background:#022a5b; color:#fff; box-shadow:none; }
+      body.export-page .fab { background:#022a5b; color:#fff; box-shadow:none; }
+      body.export-page .brand-mark, body.export-page .step-num, body.export-page .legal-section-num { background:#022a5b; color:#fff; }
+    </style>
 </head>
 <body class="has-chrome export-page">
     {{template "nav.html" .}}
 
     <main class="app-main">
 
+        <div class="s-head"><a href="/" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></a><h1>Export</h1></div>
         <div class="page-head">
-            <h3 class="page-title">Export</h3>
             <p class="page-sub">Download your ledger for {{.Label}}</p>
         </div>
 

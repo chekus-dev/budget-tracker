@@ -4,35 +4,65 @@
 <head>
     <title>Budget Tracker</title>
     {{template "head.html" .}}
+    <style>
+      /* ===== Home layout ===== */
+      body.home-page .home-hero{margin:-20px -16px 0;padding:8px 16px 40px;background:linear-gradient(180deg,#0f5cad 0%,#06305f 100%);}
+      body.home-page .home-hero .balance-card{margin:0 0 16px;padding:18px;text-align:center;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);border-radius:26px;box-shadow:0 0 28px rgba(255,255,255,.10);}
+      body.home-page .home-hero .balance-card.is-over{background:rgba(185,40,40,.55);}
+      body.home-page .home-hero .balance-card::before,body.home-page .home-hero .balance-card::after{display:none;}
+      .hero-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:14px;font-size:13px;}
+      .hero-month{display:flex;align-items:center;gap:2px;font-weight:600;}
+      body.home-page .hero-month a,body.home-page .hero-month span.arrow{display:grid;place-items:center;width:32px;height:32px;color:#fff;}
+      .hero-month span.arrow{opacity:.35;}
+      .hero-tag{padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.14);font-weight:600;}
+      .hero-label{font-size:14px;opacity:.85;}
+      .hero-value{font-size:36px;font-weight:700;letter-spacing:-.02em;line-height:1.15;word-break:break-word;}
+      .hero-sub{font-size:13px;opacity:.82;margin-top:2px;}
+      .hero-add{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;min-width:65%;margin-top:14px;border:1px solid rgba(255,255,255,.55);border-radius:999px;background:rgba(255,255,255,.10);color:#fff;font-weight:600;cursor:pointer;}
+      body.home-page .home-hero .hero-link{display:flex;justify-content:flex-end;align-items:center;gap:4px;margin-top:12px;font-size:13px;color:rgba(255,255,255,.85);text-decoration:none;}
+      .hero-bar{height:6px;margin-top:12px;border-radius:999px;background:rgba(255,255,255,.2);overflow:hidden;}
+      .hero-bar span{display:block;height:100%;background:#7ee2a8;}
+      .hero-bar span.near{background:#fbbf24;}
+      .hero-bar span.over{background:#fecaca;}
+
+      .latest{display:flex;align-items:center;gap:12px;padding:14px;border-radius:18px;background:var(--surface);color:var(--ink);}
+      .latest .expense-body{flex:1;min-width:0;}
+      .latest-amt{font-weight:700;text-align:right;white-space:nowrap;color:var(--over-ink);}
+      .latest-amt.in{color:var(--safe-ink);}
+
+      .qa-pills{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:-26px 0 16px;}
+      .qa-pill{display:flex;align-items:center;justify-content:center;gap:8px;min-height:58px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font-size:14px;font-weight:600;text-decoration:none;box-shadow:var(--shadow-card);cursor:pointer;}
+      .qa-card{margin-bottom:16px;padding:16px 10px;border:1px solid var(--line);border-radius:24px;background:var(--surface);box-shadow:var(--shadow-card);}
+      .qa-card h2{font-size:16px;font-weight:600;margin:0 8px 14px;}
+      .qa-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));}
+      body.home-page .qa-item{display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--ink);font-size:12px;text-align:center;text-decoration:none;}
+      .qa-ico{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:var(--surface-2);box-shadow:var(--shadow-card);}
+      .qa-ico .icon{width:26px;height:26px;}
+
+      @media (max-width:1023px){
+        /* Header: avatar + "Hi name" on the left, eye and bell on the right */
+        body.home-page .topbar{background:#0f5cad;border:0;-webkit-backdrop-filter:none;backdrop-filter:none;}
+        body.home-page .topbar-brand{display:none;}
+        body.home-page .topbar-actions{position:static;flex:1;margin:0;}
+        body.home-page .topbar .account-menu{order:-1;margin-right:auto;}
+        body.home-page .topbar .topbar-icon-btn{color:#fff;border-radius:50%;background:rgba(255,255,255,.16);}
+        body.home-page .topbar .account-trigger,body.home-page .topbar .account-trigger:hover{background:transparent;color:#fff;}
+        body.home-page .topbar .account-trigger .trend-avatar{border-radius:50%;border:2px solid rgba(255,255,255,.5);}
+        body.home-page .topbar .account-trigger .trend-account-name{max-width:170px;background:none;color:#fff;-webkit-text-fill-color:#fff;}
+        body.home-page .topbar .account-trigger .trend-account-name::before{content:"Hi ";}
+        body.home-page .topbar .account-chevron{display:none;}
+
+        /* Bottom bar: the + button sits in the middle */
+        body.home-page nav.tabbar .nav-item[data-nav="/archive"]{display:none;}
+        body.home-page nav.tabbar .nav-item[data-nav="/trends"]{margin-right:76px;}
+        body.home-page .fab,body.home-page .fab:hover{left:50%;right:auto;transform:translateX(-50%);bottom:calc(32px + env(safe-area-inset-bottom,0px));width:68px;height:68px;background:#06305f;border:4px solid var(--canvas);}
+      }
+      @media (min-width:1024px){ body.home-page .home-hero{margin:0;padding:16px 16px 40px;border-radius:28px;} }
+    </style>
 </head>
 <body class="has-chrome home-page">
     {{template "nav.html" .}}
     <main class="app-main">
-        {{if not .Searching}}
-        <div class="page-head" id="greeting">
-            <h2 class="page-title"><span id="greet-hello">Welcome back</span>, <span id="greet-name">{{.Username}}</span> <span id="greet-emoji" aria-hidden="true">👋</span></h2>
-        </div>
-        <script>
-        (function () {
-            function pick(h) {
-                if (h >= 5 && h < 12)  return ['Good morning', '\u2600\uFE0F'];
-                if (h >= 12 && h < 17) return ['Good afternoon', '\uD83C\uDF24\uFE0F'];
-                if (h >= 17 && h < 22) return ['Good evening', '\uD83C\uDF06'];
-                return ['Hello', '\uD83C\uDF19'];
-            }
-            function update() {
-                var hello = document.getElementById('greet-hello');
-                var emoji = document.getElementById('greet-emoji');
-                if (!hello || !emoji) return;
-                var g = pick(new Date().getHours());
-                hello.textContent = g[0];
-                emoji.textContent = g[1];
-            }
-            update();
-            setInterval(update, 60000);
-        })();
-        </script>
-        {{end}}
         {{if .Searching}}
         <section class="balance-card" aria-labelledby="results-label">
             {{if and .Received (not .Spent)}}
@@ -72,124 +102,93 @@
             {{template "expenses_list.html" .}}
         </div>
         {{else}}
-        {{if .HasBudget}}
-        <section class="balance-card{{if ge .Spent .BudgetLimit}} is-over{{end}}" aria-labelledby="hero-label">
-            <p class="eyebrow" id="hero-label">
-                {{if lt .Remaining 0.0}}Over budget{{else}}Left to spend{{end}}
-            </p>
-            <p class="balance-value">{{money .CurrencySymbol .OverAmount}}</p>
-            <p class="balance-note">
-                {{if lt .Remaining 0.0}}
-                You've spent {{money .CurrencySymbol .Spent}} of your {{money .CurrencySymbol .BudgetLimit}} limit.
+        <div class="home-hero">
+            <section class="balance-card{{if and .HasBudget (ge .Spent .BudgetLimit)}} is-over{{end}}" aria-labelledby="hero-label">
+                <div class="hero-top">
+                    <div class="hero-month">
+                        <a href="/?month={{.PrevMonth}}" aria-label="Previous month"><svg class="icon icon-sm" aria-hidden="true"><use href="/static/icons.svg?v=7#chevron-left"/></svg></a>
+                        {{.MonthLabel}}
+                        {{if lt .Month .CurrentMonth}}
+                        <a href="/?month={{.NextMonth}}" aria-label="Next month"><svg class="icon icon-sm" aria-hidden="true"><use href="/static/icons.svg?v=7#chevron-right"/></svg></a>
+                        {{else}}
+                        <span class="arrow" aria-hidden="true"><svg class="icon icon-sm"><use href="/static/icons.svg?v=7#chevron-right"/></svg></span>
+                        {{end}}
+                    </div>
+                    <span class="hero-tag">{{if .HasBudget}}{{printf "%.0f" .PercentUsed}}% used{{else}}{{len .Expenses}} entr{{if ne (len .Expenses) 1}}ies{{else}}y{{end}}{{end}}</span>
+                </div>
+
+                {{if .HasBudget}}
+                <p class="hero-label" id="hero-label">{{if lt .Remaining 0.0}}Over budget{{else}}Left to spend{{end}}</p>
+                <p class="hero-value">{{money .CurrencySymbol .OverAmount}}</p>
+                <p class="hero-sub">{{money .CurrencySymbol .Spent}} of {{money0 .CurrencySymbol .BudgetLimit}} spent</p>
                 {{else}}
-                {{money .CurrencySymbol .Spent}} of {{money .CurrencySymbol .BudgetLimit}} spent so far.
+                <p class="hero-label" id="hero-label">Spent this month</p>
+                <p class="hero-value">{{money .CurrencySymbol .Spent}}</p>
+                <p class="hero-sub"><a href="/settings" style="color:#fff">Set a monthly budget</a></p>
                 {{end}}
-            </p>
-            <div class="balance-stats">
-                <div class="balance-pill">
-                    <div class="balance-pill-value">{{money .CurrencySymbol .Spent}}</div>
-                    <div class="balance-pill-label">Spent</div>
-                </div>
-                {{if .Received}}
-                <div class="balance-pill">
-                    <div class="balance-pill-value">{{money .CurrencySymbol .Received}}</div>
-                    <div class="balance-pill-label">Received</div>
-                </div>
-                <div class="balance-pill">
-                    <div class="balance-pill-value">{{money .CurrencySymbol .Net}}</div>
-                    <div class="balance-pill-label">Net</div>
+                {{if .Received}}<p class="hero-sub">Received {{money .CurrencySymbol .Received}} · Net {{money .CurrencySymbol .Net}}</p>{{end}}
+                {{with .Week}}{{if and (eq $.Month $.CurrentMonth) .TodaySpent}}<p class="hero-sub">{{money $.CurrencySymbol .TodaySpent}} spent today</p>{{end}}{{end}}
+
+                {{if .HasBudget}}
+                <div class="hero-bar">
+                    {{if ge .Spent .BudgetLimit}}<span class="over" style="width: 100%;"></span>
+                    {{else if ge .Spent .WarnAt}}<span class="near" style="width: {{printf "%.1f" .Percent}}%;"></span>
+                    {{else}}<span style="width: {{printf "%.1f" .Percent}}%;"></span>{{end}}
                 </div>
                 {{end}}
-                <div class="balance-pill">
-                    <div class="balance-pill-value">{{money0 .CurrencySymbol .BudgetLimit}}</div>
-                    <div class="balance-pill-label">Monthly budget</div>
+
+                <button type="button" class="hero-add" data-quick-add="expense">
+                    <svg class="icon" aria-hidden="true"><use href="/static/icons.svg?v=7#plus"/></svg> Add entry
+                </button>
+                <a class="hero-link" href="/export?month={{.Month}}">View statement
+                    <svg class="icon icon-sm" aria-hidden="true"><use href="/static/icons.svg?v=7#chevron-right"/></svg>
+                </a>
+            </section>
+
+            {{if .Expenses}}{{with index .Expenses 0}}
+            <div class="latest">
+                <span class="tile" aria-hidden="true"><svg class="icon"><use href="/static/icons.svg?v=7#{{rowIcon .Category .Income}}"/></svg></span>
+                <div class="expense-body">
+                    <div class="expense-title">{{.Description}}</div>
+                    <div class="expense-meta">{{printf "%.16s" .CreatedAt}}</div>
                 </div>
-                <div class="balance-pill">
-                    <div class="balance-pill-value">{{len .Expenses}}</div>
-                    <div class="balance-pill-label">Entries</div>
-                </div>
+                <div class="latest-amt{{if .Income}} in{{end}}">{{if .Income}}+{{else}}−{{end}}{{money $.CurrencySymbol .Amount}}</div>
             </div>
-        </section>
-        {{else}}
-        <section class="balance-card" aria-labelledby="hero-label">
-            {{if and .Received (not .Spent)}}
-            <p class="eyebrow" id="hero-label">Received this month</p>
-            <p class="balance-value">{{money .CurrencySymbol .Received}}</p>
-            <p class="balance-note">{{len .Expenses}} entr{{if ne (len .Expenses) 1}}ies{{else}}y{{end}} recorded, nothing spent yet.</p>
-            {{else}}
-            <p class="eyebrow" id="hero-label">Spent this month</p>
-            <p class="balance-value">{{money .CurrencySymbol .Spent}}</p>
-            <p class="balance-note">{{len .Expenses}} entr{{if ne (len .Expenses) 1}}ies{{else}}y{{end}} recorded.</p>
-            {{end}}
-            <div class="balance-stats">
-                {{if .Spent}}
-                <div class="balance-pill">
-                    <div class="balance-pill-value">{{money .CurrencySymbol .Spent}}</div>
-                    <div class="balance-pill-label">Spent</div>
-                </div>
-                {{end}}
-                {{if .Received}}
-                <div class="balance-pill">
-                    <div class="balance-pill-value">{{money .CurrencySymbol .Received}}</div>
-                    <div class="balance-pill-label">Received</div>
-                </div>
-                <div class="balance-pill">
-                    <div class="balance-pill-value">{{money .CurrencySymbol .Net}}</div>
-                    <div class="balance-pill-label">Net</div>
-                </div>
-                {{end}}
-                <div class="balance-pill">
-                    <div class="balance-pill-value">{{len .Expenses}}</div>
-                    <div class="balance-pill-label">Entries</div>
-                </div>
-            </div>
-            <p class="balance-note mt-4">
-                <a href="/settings">Set a monthly budget</a>
-                to track what's left.
-            </p>
-        </section>
-        {{end}}
-        <div class="month-switch mb-6">
-            <a class="month-switch-btn" href="/?month={{.PrevMonth}}" aria-label="Previous month">
-                <svg class="icon" aria-hidden="true"><use href="/static/icons.svg?v=7#chevron-left"/></svg>
-            </a>
-            <span class="month-switch-label">{{.MonthLabel}}</span>
-            {{if lt .Month .CurrentMonth}}
-            <a class="month-switch-btn" href="/?month={{.NextMonth}}" aria-label="Next month">
-                <svg class="icon" aria-hidden="true"><use href="/static/icons.svg?v=7#chevron-right"/></svg>
-            </a>
-            {{else}}
-            <span class="month-switch-btn" aria-disabled="true" aria-label="Next month">
-                <svg class="icon" aria-hidden="true"><use href="/static/icons.svg?v=7#chevron-right"/></svg>
-            </span>
-            {{end}}
+            {{end}}{{end}}
         </div>
-        {{if .HasBudget}}
-        <section class="card mb-4" aria-labelledby="progress-label">
-            <div class="section-head">
-                <h2 class="card-title" id="progress-label">Spent this month</h2>
-                <span class="figure figure-sm">{{money .CurrencySymbol .Spent}}</span>
+
+        <div class="qa-pills">
+            <button type="button" class="qa-pill" data-quick-add="expense">
+                <svg class="icon" style="color:#dc2626" aria-hidden="true"><use href="/static/icons.svg?v=7#receipt"/></svg> Expense
+            </button>
+            <button type="button" class="qa-pill" data-quick-add="income">
+                <svg class="icon" style="color:#16a34a" aria-hidden="true"><use href="/static/icons.svg?v=7#banknote"/></svg> Income
+            </button>
+            <a class="qa-pill" href="/goals">
+                <svg class="icon" style="color:#7c3aed" aria-hidden="true"><use href="/static/icons.svg?v=7#target"/></svg> Goals
+            </a>
+        </div>
+
+        <section class="qa-card">
+            <h2>Quick access</h2>
+            <div class="qa-grid">
+                <a class="qa-item" href="/trends"><span class="qa-ico" style="color:#2563eb"><svg class="icon" aria-hidden="true"><use href="/static/icons.svg?v=7#chart"/></svg></span>Trends</a>
+                <a class="qa-item" href="/archive"><span class="qa-ico" style="color:#f97316"><svg class="icon" aria-hidden="true"><use href="/static/icons.svg?v=7#archive"/></svg></span>Archive</a>
+                <a class="qa-item" href="/recurring"><span class="qa-ico" style="color:#d97706"><svg class="icon" aria-hidden="true"><use href="/static/icons.svg?v=7#calendar"/></svg></span>Recurring</a>
+                <a class="qa-item" href="/export"><span class="qa-ico" style="color:#0891b2"><svg class="icon" aria-hidden="true"><use href="/static/icons.svg?v=7#export"/></svg></span>Export</a>
             </div>
-            <div class="progress">
-                {{if ge .Spent .BudgetLimit}}
-                <div class="progress-fill is-over" style="width: 100%;"></div>
-                {{else if ge .Spent .WarnAt}}
-                <div class="progress-fill is-near" style="width: {{printf "%.1f" .Percent}}%;"></div>
-                {{else}}
-                <div class="progress-fill is-safe" style="width: {{printf "%.1f" .Percent}}%;"></div>
-                {{end}}
-            </div>
-            <p class="hint mt-2">
-                {{if ge .Spent .BudgetLimit}}
-                <strong>Over limit.</strong> {{printf "%.0f" .PercentUsed}}% of {{money0 .CurrencySymbol .BudgetLimit}} used.
-                {{else if ge .Spent .WarnAt}}
-                <strong>Near your limit.</strong> {{printf "%.0f" .PercentUsed}}% of {{money0 .CurrencySymbol .BudgetLimit}} used.
-                {{else}}
-                {{printf "%.0f" .PercentUsed}}% of {{money0 .CurrencySymbol .BudgetLimit}} used.
-                {{end}}
-            </p>
         </section>
-        {{end}}
+
+        <section class="qa-card">
+            <h2>Manage your money</h2>
+            <div class="qa-grid">
+                <a class="qa-item" href="/settings"><span class="qa-ico" style="color:#7c3aed"><svg class="icon" aria-hidden="true"><use href="/static/icons.svg?v=7#settings"/></svg></span>Budgets</a>
+                <a class="qa-item" href="/notifications"><span class="qa-ico" style="color:#e11d48"><svg class="icon" aria-hidden="true"><use href="/static/icons.svg?v=7#bell"/></svg></span>Messages</a>
+                <a class="qa-item" href="/help"><span class="qa-ico" style="color:#0d9488"><svg class="icon" aria-hidden="true"><use href="/static/icons.svg?v=7#info"/></svg></span>Help</a>
+                <a class="qa-item" href="/support"><span class="qa-ico" style="color:#db2777"><svg class="icon" aria-hidden="true"><use href="/static/icons.svg?v=7#mail"/></svg></span>Support</a>
+            </div>
+        </section>
+
         {{if .CategoryBudgets}}
         <section class="card mb-4" aria-labelledby="catbudget-label">
             <div class="section-head">
@@ -337,6 +336,18 @@
         </div>
     </template>
     {{end}}
+    <script>
+    document.querySelectorAll('[data-quick-add]').forEach(function (btn) {
+        btn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            var fab = document.getElementById('fab-add');
+            if (!fab) return;
+            fab.click();
+            var kind = document.querySelector('#add-form [data-kind="' + btn.dataset.quickAdd + '"]');
+            if (kind) kind.click();
+        });
+    });
+    </script>
 </body>
 </html>
 {{end}}
