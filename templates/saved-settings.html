@@ -4,13 +4,97 @@
 <head>
     <title>Settings saved — Budget Tracker</title>
     {{template "head.html" .}}
+    <style>
+        /* ---------- Saved settings — same navy skin as Settings ---------- */
+        body.settings-page {
+            --brand:#022a5b;
+            --brand-ink:#022a5b;
+            --brand-soft:#e8eef6;
+            --navy:#022a5b;
+            --canvas:#ffffff;
+            padding-top:0;
+            background:var(--canvas);
+        }
+        :root.dark body.settings-page {
+            --brand:#6eb0ff;
+            --brand-ink:#9ccaff;
+            --brand-soft:#12294a;
+            --navy:#9ccaff;
+            --canvas:#08100d;
+        }
+        body.settings-page .topbar { display:none; }
+
+        /* Back header (replaces the topbar) */
+        .ss-head { display:flex; align-items:center; gap:24px; padding:6px 0 18px; }
+        .ss-head a { display:grid; place-items:center; width:40px; height:40px; margin-left:-6px; color:var(--navy); }
+        .ss-head svg { width:28px; height:28px; }
+        .ss-head h1 { font-size:22px; font-weight:600; color:var(--navy); margin:0; }
+
+        /* page-head */
+        body.settings-page .page-head { margin: 8px 0 14px; }
+        body.settings-page .page-title { font-size: 22px; font-weight: 700; color: var(--navy); letter-spacing: -.02em; margin: 0; }
+        body.settings-page .page-sub { font-size: 14px; color: var(--ink-muted); margin: 6px 0 0; }
+
+        /* Saved alert */
+        body.settings-page .settings-saved-alert { border-radius: 16px; }
+
+        /* Summary card */
+        body.settings-page .settings-summary-card {
+            border:1px solid var(--line);
+            border-radius:22px;
+            background:var(--surface);
+            box-shadow:var(--shadow-card);
+            padding:18px;
+        }
+        body.settings-page .summary-list { display:flex; flex-direction:column; }
+        body.settings-page .summary-row {
+            display:flex; align-items:center; justify-content:space-between;
+            gap:16px; padding:12px 0; border-bottom:1px solid var(--line);
+        }
+        body.settings-page .summary-row:first-child { padding-top:4px; }
+        body.settings-page .summary-row:last-child { border-bottom:0; padding-bottom:4px; }
+        body.settings-page .summary-label { font-size:14px; color:var(--ink-muted); }
+        body.settings-page .summary-value { font-size:16px; font-weight:700; color:var(--ink); }
+        body.settings-page .summary-row.is-stacked { flex-direction:column; align-items:stretch; gap:10px; }
+        body.settings-page .summary-row.is-stacked .chip-row { justify-content:flex-end; }
+
+        /* Chips */
+        body.settings-page .chip-row { display:flex; flex-wrap:wrap; gap:8px; }
+        body.settings-page .chip.is-static {
+            display:inline-flex; align-items:center;
+            padding:8px 14px; border-radius:999px;
+            background:var(--surface-3, #eceff3);
+            color:var(--ink); font-size:13px; font-weight:500; border:0;
+        }
+
+        /* Buttons — stacked, navy primary, red outline danger */
+        body.settings-page .btn-row { display:flex; flex-direction:column; gap:12px; margin-top:8px; }
+        body.settings-page .btn-row .btn {
+            min-height:56px; border-radius:999px; width:100%; justify-content:center;
+        }
+        body.settings-page .btn-row .btn-primary {
+            background:#022a5b; color:#fff; box-shadow:none;
+        }
+        body.settings-page .btn-row .btn-danger {
+            background:transparent; border:1.5px solid #dc2626; color:#dc2626; box-shadow:none;
+        }
+    </style>
 </head>
 <body class="has-chrome settings-page">
     {{template "nav.html" .}}
 
     <main class="app-main">
 
-        
+        {{/* Back header — same style as Settings page */}}
+        <div class="ss-head">
+            <a href="/settings" aria-label="Back to settings">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M20 12H4m7-7-7 7 7 7"/>
+                </svg>
+            </a>
+            <h1>Settings saved</h1>
+        </div>
+
         <div class="alert alert-safe settings-saved-alert mb-5">
             <svg class="icon" aria-hidden="true"><use href="/static/icons.svg?v=7#check"/></svg>
             <p><strong>Settings saved.</strong> Your changes are live.</p>
