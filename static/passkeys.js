@@ -81,12 +81,15 @@
   }
 
   function login(btn) {
+    var saved = null;
+    try { saved = JSON.parse(localStorage.getItem('bt-bio-cred')); } catch (e) {}
     btn.disabled = true;
     say('');
     post('/passkeys/login/begin').then(function (opts) {
       var pk = opts.publicKey;
       pk.challenge = b64uToBuf(pk.challenge);
       (pk.allowCredentials || []).forEach(function (c) { c.id = b64uToBuf(c.id); });
+      if (saved) pk.allowCredentials = [{ type: 'public-key', id: b64uToBuf(saved.id), transports: ['internal'] }];
       return navigator.credentials.get({ publicKey: pk });
     }).then(function (cred) {
       var r = cred.response;
@@ -99,7 +102,7 @@
           authenticatorData: bufToB64u(r.authenticatorData),
           clientDataJSON: bufToB64u(r.clientDataJSON),
           signature: bufToB64u(r.signature),
-          userHandle: r.userHandle ? bufToB64u(r.userHandle) : ''
+          userHandle: r.userHandle ? bufToB64u(r.userHandle) : (saved ? saved.user : '')
         },
         clientExtensionResults: cred.getClientExtensionResults ? cred.getClientExtensionResults() : {}
       });
