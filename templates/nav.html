@@ -158,6 +158,8 @@
       </button>
     </div>
 
+    <script src="/static/js/offline.js?v=1" defer></script><style id="bar-hide">body:has(.modal:not([hidden])) #offline-bar{display:none !important}</style>
+
     <form action="/add" method="POST" class="stack-tight" id="add-form">
       <input type="hidden" name="month" value="{{if .Month}}{{.Month}}{{end}}">
       <input type="hidden" name="orig_date" id="edit-orig-date" value="">

@@ -596,6 +596,7 @@ func main() {
 	mux.HandleFunc("/reset-password", resetPasswordHandler)
 
 	setupBilling(mux)
+	setupOffline(mux)
 	setupAvatar(mux)
 	setupSupabaseLinks(mux)
 
