@@ -79,6 +79,20 @@ body:not(#_):not(#__).archive-page .expense-icon{width:28px;height:28px}
 body:not(#_):not(#__).archive-page .expense-row .btn-icon{width:32px;height:32px;min-height:0}
 body:not(#_):not(#__).archive-page .expense-title{font-size:13px;line-height:1.25}
 body:not(#_):not(#__).archive-page .expense-meta{font-size:10.5px;line-height:1.25;margin:0}
+/* Keep only the browser's calendar icon inside the date box */
+body:not(#_):not(#__).archive-page .date-field .date-trigger{display:none}
+body:not(#_):not(#__).archive-page .date-field input[type="date"]{width:100%;padding-right:10px}
+body:not(#_):not(#__).archive-page .date-field input[type="date"]::-webkit-calendar-picker-indicator{display:block;opacity:1}
+
+/* Filter inputs styled like the Recurring form */
+body:not(#_):not(#__).archive-page .a-panel{border:0;border-radius:16px;padding:12px;box-shadow:0 10px 24px -18px rgba(2,42,91,.55)}
+body:not(#_):not(#__).archive-page .archive-filter-grid{display:grid;grid-template-columns:1fr;gap:8px}
+body:not(#_):not(#__).archive-page .a-panel .label{display:block;margin-bottom:3px;font-size:11.5px;font-weight:700;color:#5b6b85}
+body:not(#_):not(#__).archive-page .a-panel .input{width:100%;min-height:40px;border:1px solid transparent;border-radius:12px;background-color:#f2f5fa;box-shadow:none}
+body:not(#_):not(#__).archive-page .a-apply{min-height:42px;border-radius:12px;font-weight:800;color:#fff;background:linear-gradient(135deg,#0f5cad,#021c3f)}
+
+:root.dark body:not(#_):not(#__).archive-page .a-panel .input{background-color:#12233f;color:#e8eef8}
+:root.dark body:not(#_):not(#__).archive-page .a-panel .label{color:#9fb0c8}
 </style>
 </head>
 <body class="has-chrome no-fab archive-page">
