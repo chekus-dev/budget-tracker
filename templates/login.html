@@ -32,7 +32,7 @@
       .password-toggle[data-state="visible"] .pw-eye     { display: none; }
       .password-toggle[data-state="visible"] .pw-eye-off { display: block; }
     </style>
-<script src="/static/passkeys.js?v=1" defer></script>
+<script src="/static/passkeys.js?v=2" defer></script>
     <style>
       body.login-page { --brand:#022a5b; --brand-ink:#022a5b; --brand-soft:#e8eef6; }
       :root.dark body.login-page { --brand:#6eb0ff; --brand-ink:#9ccaff; --brand-soft:#12294a; }
@@ -94,6 +94,7 @@ body:not(#_):not(#__).welcome-page .auth-title{font-weight:800;color:#022a5b}
 :root.dark body:not(#_):not(#__):is(.login-page,.register-page,.forgot-password-page,.reset-password-page,.verify-email-page,.verify-otp-page,.account-page,.welcome-page,.terms-page) .btn-soft{background:#1b3357;color:#e8eef8}
 </style>
 <script src="/static/js/offline-public.js?v=1" defer></script>
+<style id="bio-look">body [data-passkey-login]{position:relative;display:flex;align-items:center;justify-content:center;width:72px !important;height:72px !important;min-height:0;margin:0 auto 30px;padding:0 !important;border-radius:50% !important;border:6px solid #e8f0fe !important;background:linear-gradient(145deg,#2563eb,#022a5b) !important;font-size:0 !important;box-shadow:0 10px 22px -10px rgba(2,42,91,.6);transition:transform .12s}body [data-passkey-login]:active{transform:scale(.94)}body [data-passkey-login]::before{content:"";width:34px;height:34px;background:#fff;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round'%3E%3Cpath d='M5 19c1.2-2 1.5-4 1.5-7a5.5 5.5 0 0 1 11 0c0 1.5 0 3-.3 4.5M9.5 21c1.6-2.6 2.5-5 2.5-9M14.8 20.5c.5-1.3.8-2.6 1-4M3.2 15c.3-1 .3-2 .3-3a8.5 8.5 0 0 1 17 0v2M9 12a3 3 0 0 1 6 0'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round'%3E%3Cpath d='M5 19c1.2-2 1.5-4 1.5-7a5.5 5.5 0 0 1 11 0c0 1.5 0 3-.3 4.5M9.5 21c1.6-2.6 2.5-5 2.5-9M14.8 20.5c.5-1.3.8-2.6 1-4M3.2 15c.3-1 .3-2 .3-3a8.5 8.5 0 0 1 17 0v2M9 12a3 3 0 0 1 6 0'/%3E%3C/svg%3E") center/contain no-repeat}body [data-passkey-login]::after{content:"Use biometric";position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:12px;white-space:nowrap;font-size:13px;font-weight:700;color:#022a5b}:root.dark body [data-passkey-login]::after{color:#9ccaff}</style>
 </head>
 <body class="login-page">
     <main class="auth-shell">

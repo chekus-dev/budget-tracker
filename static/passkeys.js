@@ -33,7 +33,19 @@
   function say(t) { if (msg) msg.textContent = t || ''; }
   function friendly(e) {
     if (e && (e.name === 'NotAllowedError' || e.name === 'AbortError')) return 'Cancelled.';
+    if (e && e.name === 'InvalidStateError') return 'This device is already registered.';
+    if (e && e.name === 'NotSupportedError') return 'This device has no fingerprint or face unlock.';
     return (e && e.message) || 'Something went wrong. Please try again.';
+  }
+
+  // Opening the Fingerprint / Face ID row asks the device straight away.
+  function askDevice(btn) {
+    var row = btn.closest('details');
+    if (!row) return;
+    row.querySelector('summary').addEventListener('click', function () {
+      if (row.open || btn.disabled) return;   // closing, or already asking
+      register(btn);
+    });
   }
 
   function register(btn) {
@@ -44,6 +56,8 @@
       pk.challenge = b64uToBuf(pk.challenge);
       pk.user.id = b64uToBuf(pk.user.id);
       (pk.excludeCredentials || []).forEach(function (c) { c.id = b64uToBuf(c.id); });
+      pk.authenticatorSelection = Object.assign({}, pk.authenticatorSelection,
+        { authenticatorAttachment: 'platform', userVerification: 'required' });
       return navigator.credentials.create({ publicKey: pk });
     }).then(function (cred) {
       var r = cred.response;
@@ -106,7 +120,10 @@
       if (add) say('This browser does not support passkeys.');
       return;
     }
-    if (add) add.addEventListener('click', function () { register(add); });
+    if (add) {
+      add.addEventListener('click', function () { register(add); });
+      askDevice(add);
+    }
     if (signin) {
       signin.style.display = '';
       signin.addEventListener('click', function () { login(signin); });
