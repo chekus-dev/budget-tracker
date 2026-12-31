@@ -23,16 +23,14 @@
       body.notifications-page .n-foot form { margin:0; }
       body.notifications-page .n-when { margin-left:auto; text-align:right; font-size:12.5px; color:var(--ink-muted); }
     </style>
+    <link rel="stylesheet" href="/static/css/pro.css?v=5">
 </head>
 <body class="has-chrome no-fab notifications-page">
     {{template "nav.html" .}}
 
     <main class="app-main">
 
-        <a class="n-back" href="/" aria-label="Back">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
-        </a>
-        <h1 class="n-title">Notifications</h1>
+        <div class="s-head"><a class="n-back" href="/" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></a><h1 class="n-title">Notifications</h1></div>
 
         {{if .UnreadCount}}
         <p class="n-sub">You have {{.UnreadCount}} unread message{{if ne .UnreadCount 1}}s{{end}}.</p>

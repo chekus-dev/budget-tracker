@@ -21,6 +21,51 @@
   :root.dark #add-modal .modal-title { color:#9ccaff; }
   :root.dark #add-modal .btn-primary, :root.dark #add-modal .segmented-btn.is-active { background:#1b4a8c; border-color:#1b4a8c; }
 </style>
+<style id="sheet-fintech">
+  #add-modal .modal-panel { border-radius:24px 24px 0 0; padding-left:18px; padding-right:18px; }
+  @media (min-width:700px) { #add-modal .modal-panel { border-radius:24px; } }
+  #add-modal .modal-head { text-align:left; }
+  #add-modal .modal-title { font-size:18px; font-weight:800; letter-spacing:-.01em; }
+  #add-modal .page-sub { font-size:12px; margin-top:0; }
+  #add-modal #add-form { display:flex; flex-direction:column; gap:10px; }
+  #add-modal #add-form > * { margin:0; }
+
+  /* Expense / Income switch */
+  #add-modal #add-form > div:has(.segmented) { order:1; }
+  #add-modal #add-kind-label { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+  #add-modal #add-form .segmented { display:grid; grid-template-columns:1fr 1fr; gap:4px; padding:4px; border:0; border-radius:14px; background:#eef2f8; }
+  #add-modal #add-form .segmented-btn { min-height:38px; border:0; border-radius:11px; background:transparent; font-size:13px; font-weight:700; color:#5b6b85; box-shadow:none; }
+  #add-modal #add-form .segmented-btn.is-active { background:#fff; color:#b4233c; box-shadow:0 2px 8px -2px rgba(2,42,91,.25); }
+  #add-modal #add-form .segmented-btn.is-active[data-kind="income"] { color:#0a7a4b; }
+
+  /* Big amount */
+  #add-modal #add-form > div:has(#add-amount) { order:2; padding:12px 12px 8px; border-radius:18px; text-align:center; color:#fff; background:linear-gradient(145deg,#0f5cad,#022a5b); }
+  #add-modal label[for="add-amount"] { display:block; margin:0; font-size:11px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:rgba(255,255,255,.75); }
+  #add-modal #add-form #add-amount { width:100%; min-height:52px; padding:0; border:0; background:transparent; box-shadow:none; text-align:center; font-size:36px; font-weight:800; color:#fff; -moz-appearance:textfield; appearance:textfield; }
+  #add-modal #add-amount::-webkit-inner-spin-button { display:none; }
+  #add-modal #add-amount::placeholder { color:rgba(255,255,255,.45); }
+  #add-modal #add-form > div:has(#add-amount):focus-within { box-shadow:0 0 0 3px #f2bd30; }
+
+  /* Fields */
+  #add-modal #add-form > div:has(#add-description) { order:3; }
+  #add-modal #add-form > div:has(#add-category) { order:4; }
+  #add-modal #add-form > div:has(#add-date) { order:5; }
+  #add-modal #add-form > button[type="submit"] { order:6; margin-top:4px; min-height:50px; border-radius:14px; font-weight:800; }
+  #add-modal #add-form .label { font-size:11.5px; font-weight:600; color:#5b6b85; margin-bottom:4px; }
+  #add-modal #add-form label[for="add-amount"] { color:rgba(255,255,255,.75); }
+  #add-modal #add-form .input:not(#add-amount) { min-height:44px; border:1px solid transparent; border-radius:12px; background:#f2f5fa; font-size:14px; }
+  #add-modal #add-form .input:not(#add-amount):focus { border-color:#0f5cad; background:#fff; }
+  #add-modal #add-form .date-trigger { border:0; border-radius:12px; background:#f2f5fa; }
+  #add-modal #add-form .hint { display:none; }
+
+  :root.dark #add-modal #add-form .segmented { background:#0f1f38; }
+  :root.dark #add-modal #add-form .segmented-btn { color:#9fb0c8; }
+  :root.dark #add-modal #add-form .segmented-btn.is-active { background:#1b3357; color:#ff9db0; }
+  :root.dark #add-modal #add-form .segmented-btn.is-active[data-kind="income"] { color:#7ee2a8; }
+  :root.dark #add-modal #add-form .input:not(#add-amount),
+  :root.dark #add-modal #add-form .date-trigger { background:#12233f; color:#e8eef8; }
+  :root.dark #add-modal #add-form .label:not([for="add-amount"]) { color:#9fb0c8; }
+</style>
 
 {{if .Username}}
 <header class="topbar">
@@ -172,6 +217,7 @@
         <svg class="icon" aria-hidden="true"><use href="/static/icons.svg?v=7#check"/></svg>
         <span id="add-submit-label">Add expense</span>
       </button>
+      <button type="button" class="btn btn-block" id="add-cancel" data-close-modal style="order:7;min-height:46px;border:0;border-radius:14px;background:transparent;box-shadow:none;font-weight:700;color:inherit;opacity:.7">Cancel</button>
     </form>
   </div>
 </div>
@@ -179,6 +225,7 @@
 
 <div class="toast-host" id="toast-host" role="status" aria-live="polite"></div>
 
+<script id="nav-photo">(function(){var u="/account/avatar?t="+Date.now(),i=new Image();i.onload=function(){document.querySelectorAll(".trend-avatar").forEach(function(a){a.style.setProperty("background","url("+u+") center/cover","important");a.style.setProperty("color","transparent","important");a.style.setProperty("-webkit-text-fill-color","transparent","important")})};i.src=u})();</script>
 <script src="/static/app.js?v=7" defer></script>
 {{end}}
 
@@ -199,7 +246,7 @@
       <span class="trend-avatar" aria-hidden="true">{{printf "%.1s" .Username}}</span>
       <span class="account-dropdown-copy">
         <span class="account-dropdown-name">{{.Username}}</span>
-        <span class="account-dropdown-sub">Actually signed in</span>
+        <span class="account-dropdown-sub">Signed in</span>
       </span>
     </div>
 

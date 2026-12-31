@@ -39,6 +39,32 @@
       .qa-ico{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:var(--surface-2);box-shadow:var(--shadow-card);}
       .qa-ico .icon{width:26px;height:26px;}
 
+      /* ===== Banking-style extras ===== */
+      .hero-brand{display:flex;align-items:center;gap:10px;margin-bottom:12px;text-align:left;}
+      .hero-logo{width:34px;height:34px;border-radius:9px;background:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0ibmF2eSIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMwZjVjYWQiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMDIxYzNmIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgZmlsbD0idXJsKCNuYXZ5KSIvPgogIAogIDxjaXJjbGUgY3g9IjI1NiIgY3k9IjI1NiIgcj0iMTYyIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS1vcGFjaXR5PSIuMTgiIHN0cm9rZS13aWR0aD0iMzQiLz4KICA8cGF0aCBkPSJNMjU2IDk0IEExNjIgMTYyIDAgMSAxIDEwMS45IDMwNi4xIiBmaWxsPSJub25lIiBzdHJva2U9IiNmMmJkMzAiIHN0cm9rZS13aWR0aD0iMzQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIAogIDxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiAgICA8cGF0aCBkPSJNMjA3IDMzNiBWMTc2IEwzMDUgMzM2IFYxNzYiIHN0cm9rZS13aWR0aD0iMzIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgPHBhdGggZD0iTTE3NCAyMzQgSDMzOCBNMTc0IDI3OCBIMzM4IiBzdHJva2Utd2lkdGg9IjE4IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8L2c+Cjwvc3ZnPgo=") center/cover no-repeat;box-shadow:0 0 0 1px rgba(255,255,255,.35);}
+      .hero-name{flex:1;font-size:14px;font-weight:700;}
+      body.home-page .hero-eye{display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;cursor:pointer;}
+      body.home-page:has(#card-eye) #amount-toggle{display:none;}
+      body.home-page .topbar .account-trigger .trend-account-name{text-transform:capitalize;font-weight:700;}
+      .act-card{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:-28px 0 18px;padding:16px 6px;border-radius:22px;background:var(--surface);box-shadow:0 12px 30px -16px rgba(2,42,91,.55);}
+      body.home-page .act{display:flex;flex-direction:column;align-items:center;gap:8px;padding:0;border:0;background:none;color:var(--ink);font:inherit;font-size:12.5px;font-weight:600;text-decoration:none;cursor:pointer;}
+      .act-ico{display:grid;place-items:center;width:50px;height:50px;border-radius:50%;background:rgba(15,92,173,.09);}
+      .recent{margin-bottom:18px;}
+      .recent .section-head{margin-bottom:10px;}
+      .see-all{border:0;background:none;color:#0f5cad;font:inherit;font-size:13px;font-weight:700;cursor:pointer;}
+      :root.dark .see-all{color:#9ccaff;}
+      #expenses-container.is-short .expense-row:nth-child(n+6){display:none;}
+
+      body.home-page .fx-tile{background:linear-gradient(145deg,var(--a),var(--b));box-shadow:0 8px 14px -7px var(--b),inset 0 1px 0 rgba(255,255,255,.4);}
+      .fx{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+      .fx .soft{fill:#fff;fill-opacity:.35;stroke:none;}
+
+      body.home-page .act-ico.flat{width:52px;height:52px;border-radius:18px;background:var(--bg);color:var(--fg);box-shadow:none;}
+      :root.dark body.home-page .act-ico.flat{--bg:color-mix(in srgb,var(--fg) 30%,#0d1512) !important;color:color-mix(in srgb,var(--fg) 45%,#fff);}
+      .gl{width:26px;height:26px;fill:currentColor;}
+      .gl .ln{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;}
+      .gl .cut{fill:none;stroke:var(--bg);stroke-width:1.8;stroke-linecap:round;}
+
       @media (max-width:1023px){
         /* Header: avatar + "Hi name" on the left, eye and bell on the right */
         body.home-page .topbar{background:#0f5cad;border:0;-webkit-backdrop-filter:none;backdrop-filter:none;}
@@ -59,6 +85,28 @@
       }
       @media (min-width:1024px){ body.home-page .home-hero{margin:0;padding:16px 16px 40px;border-radius:28px;} }
     </style>
+<style id="compact">
+body:not(#_).home-page .home-hero .balance-card{position:relative;padding:12px 14px!important;border-radius:18px}
+body:not(#_).home-page .hero-brand{position:absolute;top:10px;right:10px;margin:0;z-index:1}
+body:not(#_).home-page .hero-eye{width:32px;height:32px}
+body:not(#_).home-page .hero-top{padding-right:40px;margin-bottom:6px}
+body:not(#_).home-page .hero-value{font-size:26px!important;margin:2px 0}
+body:not(#_).home-page .hero-label{margin:0}
+body:not(#_).home-page .hero-sub{font-size:12px}
+body:not(#_).home-page .act-card{margin:-22px 0 12px;padding:10px 4px;border-radius:16px}
+body:not(#_).home-page .act{gap:5px;font-size:11.5px}
+body:not(#_).home-page .act-ico.flat{width:40px;height:40px;border-radius:13px}
+body:not(#_).home-page .gl{width:21px;height:21px}
+body:not(#_).home-page .recent .section-head{margin-bottom:6px}
+body:not(#_).home-page .expense-row{padding:8px 10px!important;min-height:0;border-radius:14px}
+body:not(#_).home-page .expense-icon{width:32px;height:32px}
+body:not(#_).home-page .expense-title{font-size:13.5px}
+body:not(#_).home-page .expense-meta{font-size:11px}
+body:not(#_).home-page .qa-card{padding:12px 8px;margin-bottom:12px;border-radius:18px}
+body:not(#_).home-page .qa-ico{width:42px;height:42px;border-radius:13px}
+body:not(#_).home-page .fx{width:21px;height:21px}
+body:not(#_).home-page .card{padding:12px}
+</style>
 </head>
 <body class="has-chrome home-page">
     {{template "nav.html" .}}
@@ -104,6 +152,11 @@
         {{else}}
         <div class="home-hero">
             <section class="balance-card{{if and .HasBudget (ge .Spent .BudgetLimit)}} is-over{{end}}" aria-labelledby="hero-label">
+                <div class="hero-brand">
+                    <button type="button" class="hero-eye" style="margin-left:auto" id="card-eye" aria-pressed="false" aria-label="Hide amounts">
+                        <svg class="icon" aria-hidden="true"><use id="card-eye-icon" href="/static/icons.svg?v=7#eye"/></svg>
+                    </button>
+                </div>
                 <div class="hero-top">
                     <div class="hero-month">
                         <a href="/?month={{.PrevMonth}}" aria-label="Previous month"><svg class="icon icon-sm" aria-hidden="true"><use href="/static/icons.svg?v=7#chevron-left"/></svg></a>
@@ -137,55 +190,44 @@
                 </div>
                 {{end}}
 
-                <button type="button" class="hero-add" data-quick-add="expense">
-                    <svg class="icon" aria-hidden="true"><use href="/static/icons.svg?v=7#plus"/></svg> Add entry
-                </button>
-                <a class="hero-link" href="/export?month={{.Month}}">View statement
-                    <svg class="icon icon-sm" aria-hidden="true"><use href="/static/icons.svg?v=7#chevron-right"/></svg>
-                </a>
             </section>
 
-            {{if .Expenses}}{{with index .Expenses 0}}
-            <div class="latest">
-                <span class="tile" aria-hidden="true"><svg class="icon"><use href="/static/icons.svg?v=7#{{rowIcon .Category .Income}}"/></svg></span>
-                <div class="expense-body">
-                    <div class="expense-title">{{.Description}}</div>
-                    <div class="expense-meta">{{printf "%.16s" .CreatedAt}}</div>
-                </div>
-                <div class="latest-amt{{if .Income}} in{{end}}">{{if .Income}}+{{else}}−{{end}}{{money $.CurrencySymbol .Amount}}</div>
+        </div>
+
+        <div class="act-card">
+            <button type="button" class="act" data-quick-add="expense"><span class="act-ico flat" style="--fg:#e11d48;--bg:#fdecef"><svg class="gl" viewBox="0 0 24 24" aria-hidden="true"><path class="ln" d="M7 17 17 7M9 7h8v8"/></svg></span>Expense</button>
+            <button type="button" class="act" data-quick-add="income"><span class="act-ico flat" style="--fg:#059669;--bg:#e6f6ef"><svg class="gl" viewBox="0 0 24 24" aria-hidden="true"><path class="ln" d="M17 7 7 17M15 17H7V9"/></svg></span>Income</button>
+            <a class="act" href="/goals"><span class="act-ico flat" style="--fg:#6d28d9;--bg:#f0eafd"><svg class="gl" viewBox="0 0 24 24" aria-hidden="true"><circle class="ln" cx="12" cy="12" r="8.5"/><circle class="ln" cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1.6"/></svg></span>Goals</a>
+            <a class="act" href="/export?month={{.Month}}"><span class="act-ico flat" style="--fg:#0f5cad;--bg:#e7f0fa"><svg class="gl" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2.5h7L19.500 8v11.500a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-15a2 2 0 0 1 2-2z"/><path class="cut" d="M8.500 12h7M8.500 16h5"/></svg></span>Statement</a>
+        </div>
+
+        <section class="recent" aria-labelledby="recent-label">
+            <div class="section-head">
+                <h2 class="card-title" id="recent-label">{{if eq .Month .CurrentMonth}}Recent transactions{{else}}Transactions{{end}}</h2>
+                {{if gt (len .Expenses) 5}}<button type="button" class="see-all" id="see-all">See all ({{len .Expenses}})</button>{{end}}
             </div>
-            {{end}}{{end}}
-        </div>
-
-        <div class="qa-pills">
-            <button type="button" class="qa-pill" data-quick-add="expense">
-                <svg class="icon" style="color:#dc2626" aria-hidden="true"><use href="/static/icons.svg?v=7#receipt"/></svg> Expense
-            </button>
-            <button type="button" class="qa-pill" data-quick-add="income">
-                <svg class="icon" style="color:#16a34a" aria-hidden="true"><use href="/static/icons.svg?v=7#banknote"/></svg> Income
-            </button>
-            <a class="qa-pill" href="/goals">
-                <svg class="icon" style="color:#7c3aed" aria-hidden="true"><use href="/static/icons.svg?v=7#target"/></svg> Goals
-            </a>
-        </div>
-
-        <section class="qa-card">
-            <h2>Quick access</h2>
-            <div class="qa-grid">
-                <a class="qa-item" href="/trends"><span class="qa-ico" style="color:#2563eb"><svg class="icon" aria-hidden="true"><use href="/static/icons.svg?v=7#chart"/></svg></span>Trends</a>
-                <a class="qa-item" href="/archive"><span class="qa-ico" style="color:#f97316"><svg class="icon" aria-hidden="true"><use href="/static/icons.svg?v=7#archive"/></svg></span>Archive</a>
-                <a class="qa-item" href="/recurring"><span class="qa-ico" style="color:#d97706"><svg class="icon" aria-hidden="true"><use href="/static/icons.svg?v=7#calendar"/></svg></span>Recurring</a>
-                <a class="qa-item" href="/export"><span class="qa-ico" style="color:#0891b2"><svg class="icon" aria-hidden="true"><use href="/static/icons.svg?v=7#export"/></svg></span>Export</a>
+            <div id="expenses-container" class="is-short">
+                {{template "expenses_list.html" .}}
             </div>
         </section>
 
         <section class="qa-card">
-            <h2>Manage your money</h2>
+            <h2>Quick access</h2>
             <div class="qa-grid">
-                <a class="qa-item" href="/settings"><span class="qa-ico" style="color:#7c3aed"><svg class="icon" aria-hidden="true"><use href="/static/icons.svg?v=7#settings"/></svg></span>Budgets</a>
-                <a class="qa-item" href="/notifications"><span class="qa-ico" style="color:#e11d48"><svg class="icon" aria-hidden="true"><use href="/static/icons.svg?v=7#bell"/></svg></span>Messages</a>
-                <a class="qa-item" href="/help"><span class="qa-ico" style="color:#0d9488"><svg class="icon" aria-hidden="true"><use href="/static/icons.svg?v=7#info"/></svg></span>Help</a>
-                <a class="qa-item" href="/support"><span class="qa-ico" style="color:#db2777"><svg class="icon" aria-hidden="true"><use href="/static/icons.svg?v=7#mail"/></svg></span>Support</a>
+                <a class="qa-item" href="/trends"><span class="qa-ico fx-tile" style="--a:#60a5fa;--b:#1d4ed8"><svg class="fx" viewBox="0 0 24 24" aria-hidden="true"><path class="soft" d="M5 13h3v7H5zM10.500 9h3v11h-3zM16 5h3v15h-3z"/><path d="M5 13h3v7H5zM10.500 9h3v11h-3zM16 5h3v15h-3z"/></svg></span>Trends</a>
+                <a class="qa-item" href="/archive"><span class="qa-ico fx-tile" style="--a:#fdba74;--b:#ea580c"><svg class="fx" viewBox="0 0 24 24" aria-hidden="true"><path class="soft" d="M5 9h14v11H5z"/><path d="M3 4h18v5H3zM5 9v11h14V9M10 13h4"/></svg></span>Archive</a>
+                <a class="qa-item" href="/recurring"><span class="qa-ico fx-tile" style="--a:#fcd34d;--b:#d97706"><svg class="fx" viewBox="0 0 24 24" aria-hidden="true"><circle class="soft" cx="12" cy="12" r="4"/><path d="M4 11a8 8 0 0 1 14-4.500M18 3v4h-4M20 13a8 8 0 0 1-14 4.500M6 21v-4h4"/></svg></span>Recurring</a>
+                <a class="qa-item" href="/export"><span class="qa-ico fx-tile" style="--a:#22d3ee;--b:#0e7490"><svg class="fx" viewBox="0 0 24 24" aria-hidden="true"><path class="soft" d="M4 15h16v5H4z"/><path d="M4 15v5h16v-5M12 3v11M8 10l4 4 4-4"/></svg></span>Export</a>
+            </div>
+        </section>
+
+        <section class="qa-card">
+            <h2>Manage your account</h2>
+            <div class="qa-grid">
+                <a class="qa-item" href="/settings"><span class="qa-ico fx-tile" style="--a:#c084fc;--b:#7e22ce"><svg class="fx" viewBox="0 0 24 24" aria-hidden="true"><path class="soft" d="M12 3a9 9 0 0 1 9 9h-9z"/><path d="M12 3a9 9 0 1 0 9 9h-9zM15 3.500A9 9 0 0 1 20.500 9H15z"/></svg></span>Budgets</a>
+                <a class="qa-item" href="/notifications"><span class="qa-ico fx-tile" style="--a:#f472b6;--b:#be185d"><svg class="fx" viewBox="0 0 24 24" aria-hidden="true"><path class="soft" d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M4 5h16v11H10l-5 4v-4H4zM8 9h8M8 12h5"/></svg></span>Messages</a>
+                <a class="qa-item" href="/help"><span class="qa-ico fx-tile" style="--a:#2dd4bf;--b:#0f766e"><svg class="fx" viewBox="0 0 24 24" aria-hidden="true"><circle class="soft" cx="12" cy="12" r="9"/><path d="M9.500 9a2.500 2.500 0 1 1 3.500 2.300c-.700.300-1 .900-1 1.700v.500M12 17h.010"/><circle cx="12" cy="12" r="9"/></svg></span>Help</a>
+                <a class="qa-item" href="/support"><span class="qa-ico fx-tile" style="--a:#818cf8;--b:#4338ca"><svg class="fx" viewBox="0 0 24 24" aria-hidden="true"><path class="soft" d="M4 13h3v6H4zM17 13h3v6h-3z"/><path d="M4 16v-4a8 8 0 0 1 16 0v4M4 13h3v6H4zM17 13h3v6h-3zM18 19c0 1.500-2 2-5 2"/></svg></span>Support</a>
             </div>
         </section>
 
@@ -276,13 +318,6 @@
             {{end}}
         </section>
         {{end}}{{end}}
-        <div class="section-head">
-            <h2 class="card-title">{{if eq .Month .CurrentMonth}}Recent activity{{else}}Expenses{{end}}</h2>
-            <span class="hint mt-0">{{len .Expenses}} entr{{if ne (len .Expenses) 1}}ies{{else}}y{{end}}</span>
-        </div>
-        <div id="expenses-container">
-            {{template "expenses_list.html" .}}
-        </div>
         {{if and (eq .Month .CurrentMonth) .Expenses}}
         <form action="/clear" method="POST" id="clear-form" class="mt-8">
             <input type="hidden" name="month" value="{{.Month}}">
@@ -347,6 +382,26 @@
             if (kind) kind.click();
         });
     });
+    (function () {
+        var all = document.getElementById('see-all');
+        if (all) all.addEventListener('click', function () {
+            var box = document.getElementById('expenses-container');
+            var short = box.classList.toggle('is-short');
+            all.textContent = short ? 'See all' : 'Show less';
+        });
+        // The card's eye presses the app's own hide-amounts button.
+        var eye = document.getElementById('card-eye');
+        var main = document.getElementById('amount-toggle');
+        if (!eye || !main) return;
+        function sync() {
+            eye.setAttribute('aria-pressed', main.getAttribute('aria-pressed'));
+            eye.setAttribute('aria-label', main.getAttribute('aria-label'));
+            document.getElementById('card-eye-icon').setAttribute('href', document.getElementById('amount-toggle-icon').getAttribute('href'));
+        }
+        eye.addEventListener('click', function () { main.click(); sync(); });
+        new MutationObserver(sync).observe(main, { attributes: true, subtree: true });
+        sync();
+    })();
     </script>
 </body>
 </html>

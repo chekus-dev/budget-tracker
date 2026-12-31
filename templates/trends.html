@@ -344,6 +344,64 @@
       body.trends-page .trend-stat.is-primary { background:#022a5b; box-shadow:none; }
       body.trends-page .trend-tile-0 { background:#022a5b; }
     </style>
+    <link rel="stylesheet" href="/static/css/pro.css?v=5">
+<style id="trends-fintech">
+  body:not(#_):not(#__) .trend-chart-card:has(#trendChart){border:0;border-radius:20px;color:#fff;background:linear-gradient(155deg,#0f5cad 0%,#06305f 55%,#021c3f 100%);box-shadow:0 18px 32px -20px rgba(2,28,63,.8)}
+  body:not(#_):not(#__) .trend-chart-card:has(#trendChart) :is(.trend-chart-title,.trend-chart-caption,.trend-total-main,.trend-total-frac,.amt){color:#fff}
+  body:not(#_):not(#__) .trend-chart-card:has(#trendChart) .trend-chart-caption{opacity:.75}
+  body:not(#_):not(#__) .trend-chart-card:has(#trendChart) .trend-total-main{font-size:20px;font-weight:800}
+  body:not(#_):not(#__) .trend-chart-card:has(#trendChart) .trend-chart-canvas{position:relative;height:220px}
+  body:not(#_):not(#__) :is(.trend-chart-card,.trend-list-card,.trend-summary){border-radius:20px}
+</style>
+<style id="categories-fintech">
+  body:not(#_):not(#__) .trend-chart-card:has(#donutChart){border:0;border-radius:20px;color:#fff;background:linear-gradient(155deg,#0f5cad 0%,#06305f 55%,#021c3f 100%);box-shadow:0 18px 32px -20px rgba(2,28,63,.8)}
+  body:not(#_):not(#__) .trend-chart-card:has(#donutChart) :is(.trend-chart-title,.trend-chart-caption){color:#fff}
+  body:not(#_):not(#__) .trend-chart-card:has(#donutChart) .trend-chart-caption{opacity:.75}
+  body:not(#_):not(#__) .trend-list-card{padding:0;border:0;background:transparent;box-shadow:none}
+  body:not(#_):not(#__) .trend-list-card .trend-rows{display:grid;gap:8px}
+  body:not(#_):not(#__) .trend-list-card .trend-row{display:flex;align-items:center;gap:12px;padding:12px;border:0;border-radius:16px;background:var(--surface,#fff);box-shadow:0 10px 24px -18px rgba(2,42,91,.55)}
+  body:not(#_):not(#__) .trend-list-card li{border:0}
+  body:not(#_):not(#__) .trend-list-card .trend-row-body{flex:1;min-width:0}
+  body:not(#_):not(#__) .trend-list-card .trend-row-amount{font-weight:800}
+  body:not(#_):not(#__) .trend-donut-canvas{position:relative;height:240px}
+  body:not(#_):not(#__) .trend-list-card :is(.trend-row-name,.trend-row-meta){display:block}
+  body:not(#_):not(#__) .trend-list-card .trend-tile{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:12px;background:var(--cat);color:#fff}
+  body:not(#_):not(#__) .trend-list-card .trend-tile .icon{width:20px;height:20px}
+  .share-bar{display:block;height:5px;margin-top:6px;border-radius:9px;background:rgba(127,140,165,.2);overflow:hidden}
+  .share-bar i{display:block;height:100%;border-radius:9px}
+</style>
+<style id="top-fintech">
+  body:not(#_):not(#__).trends-page .s-head + .page-head .page-sub{font-size:12.5px}
+  body:not(#_):not(#__).trends-page .trend-hero{border:0;border-radius:20px;padding:14px 16px;color:#fff;background:linear-gradient(135deg,#0f5cad,#021c3f);border-bottom:3px solid #f2bd30;box-shadow:0 16px 30px -20px rgba(2,28,63,.8)}
+  body:not(#_):not(#__).trends-page .trend-hero :is(.trend-hero-eyebrow,.trend-hero-year){color:#fff}
+  body:not(#_):not(#__).trends-page .trend-hero-eyebrow{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;opacity:.7}
+  body:not(#_):not(#__).trends-page .trend-hero-year{font-size:28px;font-weight:800}
+  body:not(#_):not(#__).trends-page .trend-year{background:rgba(255,255,255,.14);color:#fff}
+  body:not(#_):not(#__).trends-page .trend-year :is(.trend-year-btn,.trend-year-label){color:#fff}
+  body:not(#_):not(#__).trends-page .trend-year-btn[aria-disabled="true"]{opacity:.35}
+  body:not(#_):not(#__).trends-page .trend-tabs{padding:4px;gap:4px;border:0;border-radius:14px;background:rgba(15,92,173,.09)}
+  body:not(#_):not(#__).trends-page .trend-tab{border-radius:11px;font-weight:700}
+  body:not(#_):not(#__).trends-page .trend-tab.is-active{background:#022a5b;color:#fff;box-shadow:0 8px 16px -10px rgba(2,42,91,.8)}
+  body:not(#_):not(#__).trends-page .trend-stats{gap:8px}
+  body:not(#_):not(#__).trends-page .trend-stat{border:0;border-radius:16px;padding:12px 10px;background:var(--surface,#fff);box-shadow:0 10px 24px -18px rgba(2,42,91,.55)}
+  body:not(#_):not(#__).trends-page .trend-stat-icon{width:30px;height:30px;border-radius:10px}
+  body:not(#_):not(#__).trends-page .trend-stat-label{font-size:11px;font-weight:600}
+  body:not(#_):not(#__).trends-page .trend-stat-value{font-size:17px;font-weight:800}
+  body:not(#_):not(#__).trends-page .trend-summary{border:0;box-shadow:0 10px 24px -18px rgba(2,42,91,.55)}
+  body:not(#_):not(#__).trends-page .trend-summary .summary-value{font-weight:800}
+  :root.dark body:not(#_):not(#__).trends-page .trend-tab.is-active{background:#1b4a8c}
+</style>
+<style id="categories-compact">
+  body:not(#_):not(#__):not(#___) .trend-list-card .trend-rows{gap:6px}
+  body:not(#_):not(#__):not(#___) .trend-list-card .trend-row{gap:10px;min-height:0;padding:8px 10px;border-radius:13px}
+  body:not(#_):not(#__):not(#___) .trend-list-card .trend-tile{width:30px;height:30px;border-radius:9px}
+  body:not(#_):not(#__):not(#___) .trend-list-card .trend-tile .icon{width:16px;height:16px}
+  body:not(#_):not(#__):not(#___) .trend-list-card .trend-row-name{font-size:13px;font-weight:700;line-height:1.3}
+  body:not(#_):not(#__):not(#___) .trend-list-card .trend-row-meta{font-size:11px;line-height:1.3;margin:0}
+  body:not(#_):not(#__):not(#___) .trend-list-card .trend-row-amount{font-size:13px}
+  body:not(#_):not(#__):not(#___) .trend-list-card .share-bar{height:3px;margin-top:4px}
+  body:not(#_):not(#__):not(#___) .trend-list-card .trend-section-head{margin-bottom:8px}
+</style>
 </head>
 <body class="has-chrome no-fab trends-page">
     {{template "nav.html" .}}
@@ -629,6 +687,71 @@
 
     {{if .HasData}}
     <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <script id="chart-fintech-cat">
+    Chart.register({ id: 'fintechCat',
+    beforeInit: function (chart) {
+        if (chart.canvas.id !== 'donutChart') return;
+        var o = chart.config.options;
+        o.cutout = '74%';
+        o.plugins.legend.labels.color = '#fff';
+        chart.config.data.datasets.forEach(function (d) { d.borderWidth = 0; d.spacing = 3; d.borderRadius = 6; });
+    },
+    afterDraw: function (chart) {
+        if (chart.canvas.id !== 'donutChart') return;
+        var v = chart.data.datasets[0].data, sum = v.reduce(function (a, b) { return a + Number(b); }, 0);
+        if (!sum) return;
+        var top = v.indexOf(Math.max.apply(null, v)), a = chart.chartArea, c = chart.ctx;
+        var x = (a.left + a.right) / 2, y = (a.top + a.bottom) / 2;
+        c.save(); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#fff';
+        c.font = '800 26px system-ui, sans-serif'; c.fillText(Math.round(v[top] / sum * 100) + '%', x, y - 7);
+        c.font = '600 11px system-ui, sans-serif'; c.fillStyle = 'rgba(255,255,255,.75)';
+        c.fillText(String(chart.data.labels[top]).slice(0, 16), x, y + 15);
+        c.restore();
+    },
+    afterInit: function (chart) {
+        if (chart.canvas.id !== 'donutChart') return;
+        var v = chart.config.data.datasets[0].data, names = chart.config.data.labels;
+        var sum = v.reduce(function (a, b) { return a + Number(b); }, 0);
+        if (!sum) return;
+        document.querySelectorAll('.trend-list-card .trend-row').forEach(function (row) {
+            var name = row.querySelector('.trend-row-name'), meta = row.querySelector('.trend-row-meta');
+            if (!name || !meta) return;
+            var i = names.indexOf(name.textContent.trim());
+            if (i < 0 || row.querySelector('.share-bar')) return;
+            var pct = v[i] / sum * 100, tile = row.querySelector('.trend-tile');
+            meta.textContent += ' \u00b7 ' + (pct < 1 ? '<1' : Math.round(pct)) + '%';
+            var bar = document.createElement('span'), fill = document.createElement('i');
+            bar.className = 'share-bar';
+            fill.style.width = Math.max(pct, 2) + '%';
+            fill.style.background = (tile && getComputedStyle(tile).getPropertyValue('--cat').trim()) || '#0f5cad';
+            bar.appendChild(fill);
+            meta.parentNode.appendChild(bar);
+        });
+    } });
+    </script>
+    <script id="chart-fintech">
+    Chart.register({ id: 'fintech', beforeInit: function (chart) {
+        if (chart.canvas.id !== 'trendChart') return;
+        var cfg = chart.config, o = cfg.options, x = o.scales.x.ticks, y = o.scales.y.ticks;
+        var soft = 'rgba(255,255,255,.72)';
+        x.color = y.color = soft; x.autoSkip = false; x.maxRotation = 0; x.font = { size: 9.5, weight: '600' };
+        y.font = { size: 10 }; y.padding = 6; o.scales.y.grid.color = 'rgba(255,255,255,.12)';
+        var full = y.callback;
+        y.callback = function (v) { return full(v).replace(/,000,000$/, 'M').replace(/,000$/, 'k'); };
+        if (o.plugins.legend.labels) o.plugins.legend.labels.color = '#fff';
+        cfg.data.datasets.forEach(function (d) {
+            if (d.borderDash) { d.borderColor = 'rgba(255,255,255,.55)'; return; }
+            var c = d.label === 'Income' ? '#7ee2a8' : '#f2bd30';
+            var g = chart.ctx.createLinearGradient(0, 0, 0, 220);
+            g.addColorStop(0, c + '66'); g.addColorStop(1, c + '00');
+            d.borderColor = c; d.borderWidth = 3; d.backgroundColor = g; d.fill = true;
+            d.cubicInterpolationMode = 'monotone';
+            d.pointRadius = function (p) { return p.dataIndex === p.dataset.data.length - 1 ? 4 : 0; };
+            d.pointBackgroundColor = c; d.pointBorderColor = '#fff'; d.pointBorderWidth = 2;
+            d.clip = 6;
+        });
+    } });
+    </script>
     <script>
     (function () {
         var payload = {{.ChartJSON}};

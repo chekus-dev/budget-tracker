@@ -596,6 +596,8 @@ func main() {
 	mux.HandleFunc("/reset-password", resetPasswordHandler)
 
 	setupBilling(mux)
+	setupAvatar(mux)
+	setupSupabaseLinks(mux)
 
 	staticFS := http.StripPrefix("/static/", http.FileServer(http.Dir("static")))
 	mux.Handle("/static/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -1230,12 +1232,12 @@ func registerHandler(w http.ResponseWriter, r *http.Request) {
 			serverError(w, err)
 			return
 		}
-		if err := sendVerificationEmail(email, code); err != nil {
+		if err := sendSupabaseLink(email, "verify"); err != nil {
 			log.Printf("failed to send signup verification email: %v", err)
 			w.WriteHeader(http.StatusServiceUnavailable)
 			tmpl.ExecuteTemplate(w, "verify-email.html", map[string]interface{}{
 				"Email":  email,
-				"Error":  "We couldn't send your verification code just now. Please try sending it again.",
+				"Error":  "We couldn't send your verification link just now. Please try sending it again.",
 				"Notice": "",
 			})
 			return
@@ -1511,7 +1513,7 @@ func forgotPasswordHandler(w http.ResponseWriter, r *http.Request) {
 		// this link", so pass the code and update the email template to
 		// show it prominently instead of a link.
 		go func() {
-			if err := sendResetEmail(email, code); err != nil {
+			if err := sendSupabaseLink(email, "reset"); err != nil {
 				log.Printf("failed to send reset code email: %v", err)
 			}
 		}()
@@ -1547,6 +1549,11 @@ func verifyOTPHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	if r.Method != http.MethodGet {
+		http.Redirect(w, r, "/forgot-password", http.StatusSeeOther)
+		return
+	}
+
 	render := func(msg string) {
 		tmpl.ExecuteTemplate(w, "verify-otp.html", map[string]interface{}{
 			"Email": email,
@@ -1561,12 +1568,16 @@ func verifyOTPHandler(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 
+		key := "otp:" + strings.ToLower(email)
+		if loginLimiterUser.retryAfter(key) > 0 {
+			render("Too many attempts. Please wait a few minutes and try again.")
+			return
+		}
+
 		var userID int
-		err := db.QueryRow(
-			"SELECT id FROM users WHERE email = $1 AND reset_token = $2 AND reset_token_expires > $3",
-			email, hashResetToken(code), time.Now(),
-		).Scan(&userID)
+		err := db.QueryRow("SELECT id FROM users WHERE email = $1", email).Scan(&userID)
 		if err == sql.ErrNoRows {
+			loginLimiterUser.fail(key)
 			render("That code is incorrect or has expired.")
 			return
 		}
@@ -1574,6 +1585,18 @@ func verifyOTPHandler(w http.ResponseWriter, r *http.Request) {
 			serverError(w, err)
 			return
 		}
+		ok, err := checkSupabaseCode(r.Context(), email, code)
+		if err != nil {
+			log.Printf("check reset code: %v", err)
+			render("We couldn't check your code just now. Please try again.")
+			return
+		}
+		if !ok {
+			loginLimiterUser.fail(key)
+			render("That code is incorrect or has expired.")
+			return
+		}
+		loginLimiterUser.reset(key)
 
 		session.Values["reset_user_id"] = userID
 		session.Values["reset_verified"] = true

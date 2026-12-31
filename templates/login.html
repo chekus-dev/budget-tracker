@@ -52,6 +52,47 @@
       body.login-page .auth-foot a { color:var(--brand-ink); font-weight:600; }
       body.login-page .auth-shell form.mt-4 { margin-top:10px; }
     </style>
+    <link rel="stylesheet" href="/static/css/pro.css?v=5">
+<style id="fintech-pages">
+/* sign in and password pages */
+body:not(#_):not(#__):is(.login-page,.register-page,.forgot-password-page,.reset-password-page,.verify-email-page,.verify-otp-page) .auth-shell{background:linear-gradient(180deg,#0f5cad 0,#022a5b 260px,#eef2f8 260px)}
+body:not(#_):not(#__):is(.login-page,.register-page,.forgot-password-page,.reset-password-page,.verify-email-page,.verify-otp-page) .auth-shell .auth-card{max-width:400px;padding:0 20px 22px;overflow:hidden;border:0;border-radius:22px;background:#fff;box-shadow:0 22px 44px -20px rgba(2,28,63,.45)}
+body:not(#_):not(#__):is(.login-page,.register-page,.forgot-password-page,.reset-password-page,.verify-email-page,.verify-otp-page) .auth-brand{flex-direction:row;justify-content:flex-start;align-items:center;gap:12px;margin:0 -20px 20px;padding:18px 20px;color:#fff;font-size:15px;font-weight:800;background:linear-gradient(135deg,#0f5cad,#022a5b);border-bottom:3px solid #f2bd30}
+body:not(#_):not(#__):is(.login-page,.register-page,.forgot-password-page,.reset-password-page,.verify-email-page,.verify-otp-page) .auth-brand .brand-mark{width:40px;height:40px;border-radius:11px}
+body:not(#_):not(#__):is(.login-page,.register-page,.forgot-password-page,.reset-password-page,.verify-email-page,.verify-otp-page) .auth-title{margin:0 0 4px;text-align:left;font-size:21px;font-weight:800;color:#022a5b}
+body:not(#_):not(#__):is(.login-page,.register-page,.forgot-password-page,.reset-password-page,.verify-email-page,.verify-otp-page) .auth-sub{margin:0 0 16px;text-align:left;font-size:13px;color:#5b6b85}
+body:not(#_):not(#__):is(.login-page,.register-page,.forgot-password-page,.reset-password-page,.verify-email-page,.verify-otp-page) .auth-foot{font-size:12.5px}
+
+/* shared fields and buttons */
+body:not(#_):not(#__):is(.login-page,.register-page,.forgot-password-page,.reset-password-page,.verify-email-page,.verify-otp-page,.account-page,.welcome-page,.terms-page) .label{font-size:11.5px;font-weight:700;letter-spacing:.02em;color:#5b6b85}
+body:not(#_):not(#__):is(.login-page,.register-page,.forgot-password-page,.reset-password-page,.verify-email-page,.verify-otp-page,.account-page,.welcome-page,.terms-page) .input,body:not(#_):not(#__):is(.login-page,.register-page,.forgot-password-page,.reset-password-page,.verify-email-page,.verify-otp-page,.account-page,.welcome-page,.terms-page) .verify-code,body:not(#_):not(#__):is(.login-page,.register-page,.forgot-password-page,.reset-password-page,.verify-email-page,.verify-otp-page,.account-page,.welcome-page,.terms-page) .otp-input{min-height:48px;border:1px solid transparent;border-radius:12px;background:#f2f5fa;color:#0b1b36;box-shadow:none}
+body:not(#_):not(#__):is(.login-page,.register-page,.forgot-password-page,.reset-password-page,.verify-email-page,.verify-otp-page,.account-page,.welcome-page,.terms-page) .input:focus,body:not(#_):not(#__):is(.login-page,.register-page,.forgot-password-page,.reset-password-page,.verify-email-page,.verify-otp-page,.account-page,.welcome-page,.terms-page) .verify-code:focus,body:not(#_):not(#__):is(.login-page,.register-page,.forgot-password-page,.reset-password-page,.verify-email-page,.verify-otp-page,.account-page,.welcome-page,.terms-page) .otp-input:focus{border-color:#0f5cad;background:#fff;box-shadow:0 0 0 3px rgba(15,92,173,.14)}
+body:not(#_):not(#__):is(.login-page,.register-page,.forgot-password-page,.reset-password-page,.verify-email-page,.verify-otp-page,.account-page,.welcome-page,.terms-page) .verify-code,body:not(#_):not(#__):is(.login-page,.register-page,.forgot-password-page,.reset-password-page,.verify-email-page,.verify-otp-page,.account-page,.welcome-page,.terms-page) .otp-input{text-align:center;font-size:26px;font-weight:800;letter-spacing:.35em}
+body:not(#_):not(#__):is(.login-page,.register-page,.forgot-password-page,.reset-password-page,.verify-email-page,.verify-otp-page,.account-page,.welcome-page,.terms-page) .btn{min-height:48px;border-radius:12px;font-weight:800}
+body:not(#_):not(#__):is(.login-page,.register-page,.forgot-password-page,.reset-password-page,.verify-email-page,.verify-otp-page,.account-page,.welcome-page,.terms-page) .btn-primary{border:0;color:#fff;background:linear-gradient(135deg,#0f5cad,#022a5b);box-shadow:0 10px 20px -10px rgba(2,42,91,.7)}
+body:not(#_):not(#__):is(.login-page,.register-page,.forgot-password-page,.reset-password-page,.verify-email-page,.verify-otp-page,.account-page,.welcome-page,.terms-page) .btn-soft{background:#eef2f8;color:#022a5b;border-color:transparent}
+body:not(#_):not(#__):is(.login-page,.register-page,.forgot-password-page,.reset-password-page,.verify-email-page,.verify-otp-page,.account-page,.welcome-page,.terms-page) .card{border:0;border-radius:18px;box-shadow:0 10px 26px -18px rgba(2,42,91,.45)}
+
+/* terms */
+body:not(#_):not(#__).terms-page .auth-brand{justify-content:flex-start;gap:12px;padding:14px 16px;border-radius:18px;color:#fff;font-weight:800;background:linear-gradient(135deg,#0f5cad,#022a5b);border-bottom:3px solid #f2bd30}
+body:not(#_):not(#__).terms-page .page-title{font-weight:800;color:#022a5b}
+body:not(#_):not(#__).terms-page .legal-toc{border:0;border-radius:18px}
+body:not(#_):not(#__).terms-page .legal-section{margin-bottom:10px}
+
+/* welcome */
+body:not(#_):not(#__).welcome-page .stat-card{border:0;border-radius:16px;color:#fff;background:linear-gradient(135deg,#0f5cad,#022a5b)}
+body:not(#_):not(#__).welcome-page .stat-card *{color:#fff}
+body:not(#_):not(#__).welcome-page .category-item{border-radius:14px}
+body:not(#_):not(#__).welcome-page .auth-title{font-weight:800;color:#022a5b}
+
+/* dark mode */
+:root.dark body:not(#_):not(#__):is(.login-page,.register-page,.forgot-password-page,.reset-password-page,.verify-email-page,.verify-otp-page) .auth-shell{background:linear-gradient(180deg,#0b3a70 0,#081222 260px)}
+:root.dark body:not(#_):not(#__):is(.login-page,.register-page,.forgot-password-page,.reset-password-page,.verify-email-page,.verify-otp-page) .auth-shell .auth-card{background:#111a2b}
+:root.dark body:not(#_):not(#__):is(.login-page,.register-page,.forgot-password-page,.reset-password-page,.verify-email-page,.verify-otp-page,.account-page,.welcome-page,.terms-page) .auth-title,:root.dark body:not(#_):not(#__).terms-page .page-title{color:#9ccaff}
+:root.dark body:not(#_):not(#__):is(.login-page,.register-page,.forgot-password-page,.reset-password-page,.verify-email-page,.verify-otp-page,.account-page,.welcome-page,.terms-page) .auth-sub,:root.dark body:not(#_):not(#__):is(.login-page,.register-page,.forgot-password-page,.reset-password-page,.verify-email-page,.verify-otp-page,.account-page,.welcome-page,.terms-page) .label{color:#9fb0c8}
+:root.dark body:not(#_):not(#__):is(.login-page,.register-page,.forgot-password-page,.reset-password-page,.verify-email-page,.verify-otp-page,.account-page,.welcome-page,.terms-page) .input,:root.dark body:not(#_):not(#__):is(.login-page,.register-page,.forgot-password-page,.reset-password-page,.verify-email-page,.verify-otp-page,.account-page,.welcome-page,.terms-page) .verify-code,:root.dark body:not(#_):not(#__):is(.login-page,.register-page,.forgot-password-page,.reset-password-page,.verify-email-page,.verify-otp-page,.account-page,.welcome-page,.terms-page) .otp-input{background:#12233f;color:#e8eef8}
+:root.dark body:not(#_):not(#__):is(.login-page,.register-page,.forgot-password-page,.reset-password-page,.verify-email-page,.verify-otp-page,.account-page,.welcome-page,.terms-page) .btn-soft{background:#1b3357;color:#e8eef8}
+</style>
 </head>
 <body class="login-page">
     <main class="auth-shell">
@@ -111,7 +152,7 @@
             <div style="margin-top:14px;text-align:center;">
                 <div style="font-size:12px;color:var(--ink-faint);margin-bottom:10px;">or</div>
                 <button type="button" class="btn btn-soft btn-block" data-passkey-login style="display:none;">
-                    Sign in with biometric  
+                    Sign in with fingerprint or Face ID  
                 </button>
                 <p data-passkey-msg role="status" style="font-size:13px;color:var(--ink-muted);margin:10px 0 0;"></p>
             </div>

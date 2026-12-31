@@ -33,6 +33,11 @@ func verifyEmailHandler(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 
+	if r.Method == http.MethodPost && r.FormValue("action") != "resend" {
+		http.Redirect(w, r, "/verify-email", http.StatusSeeOther)
+		return
+	}
+
 	if r.Method == http.MethodGet {
 		var verified bool
 		err := db.QueryRow(
@@ -112,12 +117,12 @@ func verifyEmailHandler(w http.ResponseWriter, r *http.Request) {
 			http.Redirect(w, r, "/register", http.StatusSeeOther)
 			return
 		}
-		if err := sendVerificationEmail(email, code); err != nil {
+		if err := sendSupabaseLink(email, "verify"); err != nil {
 			log.Printf("failed to resend signup verification email: %v", err)
-			render("We couldn't send your verification code just now. Please try again shortly.", "")
+			render("We couldn't send your verification link just now. Please try again shortly.", "")
 			return
 		}
-		render("", "A new verification code has been sent.")
+		render("", "A new link has been sent.")
 		return
 	}
 
@@ -149,19 +154,33 @@ func verifyEmailHandler(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 
+	ok, err := checkSupabaseCode(r.Context(), email, code)
+	if err != nil {
+		log.Printf("check signup code: %v", err)
+		render("We couldn't check your code just now. Please try again.", "")
+		return
+	}
+	if !ok {
+		if wait := chargeEmailVerification(r, email); wait > 0 {
+			writeRetryAfter(w, wait)
+			render(emailVerificationLockoutMessage(wait), "")
+			return
+		}
+		render("That code is incorrect or has expired.", "")
+		return
+	}
+
 	var username string
 	var sessionVersion int
-	err := db.QueryRow(
+	err = db.QueryRow(
 		`UPDATE users
 		 SET email_verified_at = CURRENT_TIMESTAMP,
 		     email_verification_token = NULL,
 		     email_verification_expires = NULL
 		 WHERE id = $1 AND email = $2
 		   AND email_verified_at IS NULL
-		   AND email_verification_token = $3
-		   AND email_verification_expires > CURRENT_TIMESTAMP
 		 RETURNING username, session_version`,
-		userID, email, hashResetToken(code),
+		userID, email,
 	).Scan(&username, &sessionVersion)
 	if err == sql.ErrNoRows {
 		if wait := chargeEmailVerification(r, email); wait > 0 {

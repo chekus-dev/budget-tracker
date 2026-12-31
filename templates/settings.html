@@ -339,6 +339,7 @@
         body.settings-page .save-bar .btn-primary { min-height:56px; border-radius:999px; background:#022a5b; color:#fff; box-shadow:none; }
         body.settings-page .save-bar { border:0; padding:0; background:transparent; backdrop-filter:none; -webkit-backdrop-filter:none; }
     </style>
+    <link rel="stylesheet" href="/static/css/pro.css?v=5">
 </head>
 <body class="has-chrome no-fab settings-page">
     {{template "nav.html" .}}
@@ -359,6 +360,64 @@
                 <div class="account-profile-sub">Your Budget Tracker account</div>
             </div>
         </section>
+        <style>
+          .account-profile-card .account-profile-avatar{position:relative;overflow:visible;cursor:pointer}
+          .account-profile-avatar img{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit;object-fit:cover}
+          .account-profile-avatar .cam{position:absolute;right:-5px;bottom:-5px;width:22px;height:22px;display:grid;place-items:center;border:2px solid #fff;border-radius:50%;background:#f2bd30;color:#022a5b}
+          .photo-note{margin:-6px 4px 10px;font-size:12.5px;color:#b4233c}
+        </style>
+        <input type="file" id="photo-input" accept="image/*" hidden>
+        <p class="photo-note" id="photo-note" role="status" hidden></p>
+        <script id="photo-script">
+        (function () {
+            var box = document.querySelector('.account-profile-avatar'),
+                input = document.getElementById('photo-input'),
+                note = document.getElementById('photo-note');
+            if (!box || !input) return;
+            box.removeAttribute('aria-hidden');
+            box.setAttribute('role', 'button');
+            box.setAttribute('tabindex', '0');
+            box.setAttribute('aria-label', 'Change profile photo');
+            box.insertAdjacentHTML('beforeend', '<span class="cam"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span>');
+            function show() {
+                var img = new Image();
+                img.alt = '';
+                img.onload = function () {
+                    var old = box.querySelector('img');
+                    if (old) old.remove();
+                    box.insertBefore(img, box.querySelector('.cam'));
+                };
+                img.src = '/account/avatar?t=' + Date.now();
+            }
+            function say(text) { note.textContent = text; note.hidden = !text; }
+            box.addEventListener('click', function () { input.click(); });
+            box.addEventListener('keydown', function (e) {
+                if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); input.click(); }
+            });
+            input.addEventListener('change', function () {
+                var file = input.files[0];
+                if (!file) return;
+                say('');
+                createImageBitmap(file, { imageOrientation: 'from-image' }).then(function (pic) {
+                    var side = Math.min(pic.width, pic.height), c = document.createElement('canvas');
+                    c.width = c.height = 512;
+                    var g = c.getContext('2d');
+                    g.fillStyle = '#fff';
+                    g.fillRect(0, 0, 512, 512);
+                    g.drawImage(pic, (pic.width - side) / 2, (pic.height - side) / 2, side, side, 0, 0, 512, 512);
+                    c.toBlob(function (blob) {
+                        var body = new FormData();
+                        body.append('photo', blob, 'photo.jpg');
+                        fetch('/account/avatar', { method: 'POST', body: body, redirect: 'manual' }).then(function (res) {
+                            if (res.status === 204) show(); else say('Could not save that photo. Please try again.');
+                        }).catch(function () { say('No connection. Please try again.'); });
+                    }, 'image/jpeg', 0.9);
+                }).catch(function () { say('That file is not a picture we can read.'); });
+                input.value = '';
+            });
+            show();
+        })();
+        </script>
         {{end}}
 
         <form action="/settings/saved" method="POST" id="settings-form">

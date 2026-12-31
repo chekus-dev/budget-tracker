@@ -688,7 +688,7 @@ func adminSendResetHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	go func() {
-		if err := sendResetEmail(email, code); err != nil {
+		if err := sendSupabaseLink(email, "reset"); err != nil {
 			log.Printf("admin reset email failed: %v", err)
 		}
 	}()
