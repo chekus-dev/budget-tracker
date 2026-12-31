@@ -51,6 +51,35 @@
       body.archive-page #expenses-container .expense-row, body.archive-page .expense-list .expense-row { border-radius:16px; }
     </style>
     <link rel="stylesheet" href="/static/css/pro.css?v=5">
+    <style id="slim">
+/* Month list */
+body:not(#_):not(#__).archive-page .a-item{padding:6px 10px;gap:9px}
+body:not(#_):not(#__).archive-page .a-icon{width:32px;height:32px;border-radius:10px}
+body:not(#_):not(#__).archive-page .a-icon svg{width:17px;height:17px}
+body:not(#_):not(#__).archive-page .a-name{font-size:13.5px;line-height:1.25}
+body:not(#_):not(#__).archive-page .a-meta{margin-top:1px;font-size:11px;line-height:1.25}
+body:not(#_):not(#__).archive-page .a-view{min-height:32px;padding:0 12px;font-size:12px}
+body:not(#_):not(#__).archive-page .a-list{border-radius:14px}
+
+/* Note and filter cards */
+body:not(#_):not(#__).archive-page .a-note{gap:8px;padding:6px 10px;margin-bottom:8px;border-radius:12px;font-size:12px}
+body:not(#_):not(#__).archive-page .a-note > svg{width:18px;height:18px}
+body:not(#_):not(#__).archive-page .a-panel{padding:10px;border-radius:14px}
+body:not(#_):not(#__).archive-page .a-apply{min-height:40px;margin-top:8px}
+
+/* Search bar and chips */
+body:not(#_):not(#__).archive-page .a-search .input{min-height:42px}
+body:not(#_):not(#__).archive-page .a-search > svg{top:11px}
+body:not(#_):not(#__).archive-page .a-chips{margin:10px 0}
+body:not(#_):not(#__).archive-page .a-chips a{min-height:32px;padding:0 14px;font-size:12.5px}
+
+/* Transactions inside a month or search results */
+body:not(#_):not(#__).archive-page .expense-row{padding:5px 10px!important;min-height:0;margin-block:0;border-radius:12px}
+body:not(#_):not(#__).archive-page .expense-icon{width:28px;height:28px}
+body:not(#_):not(#__).archive-page .expense-row .btn-icon{width:32px;height:32px;min-height:0}
+body:not(#_):not(#__).archive-page .expense-title{font-size:13px;line-height:1.25}
+body:not(#_):not(#__).archive-page .expense-meta{font-size:10.5px;line-height:1.25;margin:0}
+</style>
 </head>
 <body class="has-chrome no-fab archive-page">
     {{template "nav.html" .}}

@@ -93,6 +93,29 @@ body.goals-page .g-sheet { z-index: 200; }
 /* Keep the footer button on screen while the fields scroll */
 body.goals-page .g-scroll { min-height: 0; }
 body.goals-page .g-foot { flex-shrink: 0; }
+
+<style id="slim">
+/* Goals list card */
+body:not(#_):not(#__).goals-page .goal-group-card{padding:8px 10px;margin-bottom:8px;border-radius:14px}
+body:not(#_):not(#__).goals-page .g-group{font-size:14px}
+body:not(#_):not(#__).goals-page .goal-list{margin-top:4px}
+body:not(#_):not(#__).goals-page .goal-row{padding:5px 0;gap:8px}
+body:not(#_):not(#__).goals-page .goal-title{font-size:13px;line-height:1.25}
+body:not(#_):not(#__).goals-page .goal-note{font-size:10.5px;line-height:1.25}
+body:not(#_):not(#__).goals-page .goal-meta{margin-top:2px;padding:1px 8px;font-size:11px}
+body:not(#_):not(#__).goals-page .goal-check{width:20px;height:20px}
+body:not(#_):not(#__).goals-page .goal-row .btn-icon{width:32px;height:32px;min-height:0}
+
+/* Cards on the Create Goal screen */
+body:not(#_):not(#__).goals-page .g-card{padding:10px 12px;margin-bottom:8px;border-radius:14px}
+body:not(#_):not(#__).goals-page .g-field{padding:8px 0}
+body:not(#_):not(#__).goals-page .g-field:first-child{padding-top:0}
+body:not(#_):not(#__).goals-page .g-field:last-child{padding-bottom:0}
+body:not(#_):not(#__).goals-page .g-label{margin-bottom:4px;font-size:13px}
+body:not(#_):not(#__).goals-page .g-input{min-height:40px}
+body:not(#_):not(#__).goals-page .g-help{margin-top:4px;font-size:12px}
+body:not(#_):not(#__).goals-page .g-pills span{min-height:40px;font-size:13px}
+</style>
 </style>
 </head>
 <body class="has-chrome no-fab goals-page">

@@ -46,6 +46,28 @@ body:not(#_):not(#__).recurring-page .r-add .btn-primary{min-height:48px;border:
 :root.dark body:not(#_):not(#__).recurring-page :is(.goal-meta,.g-pct,.a-item .a-view,.r-add summary){color:#9ccaff}
 :root.dark body:not(#_):not(#__).recurring-page .a-chips a:is([aria-current],.is-active,.active){background:#1b4a8c}
 :root.dark body:not(#_):not(#__).recurring-page .r-add .label{color:#9fb0c8}
+<style id="slim">
+/* Recurring entry cards */
+body:not(#_):not(#__).recurring-page .expense-list{gap:6px}
+body:not(#_):not(#__).recurring-page .expense-list .expense-row{padding:6px 10px;row-gap:2px;margin-bottom:0;border-radius:12px}
+body:not(#_):not(#__).recurring-page .expense-icon{width:28px;height:28px}
+body:not(#_):not(#__).recurring-page .expense-title{font-size:13px;line-height:1.25}
+body:not(#_):not(#__).recurring-page .expense-meta{margin:0;font-size:10.5px;line-height:1.25}
+body:not(#_):not(#__).recurring-page .expense-amount{font-size:13px}
+body:not(#_):not(#__).recurring-page .expense-actions{gap:6px}
+body:not(#_):not(#__).recurring-page .expense-actions .btn-soft{min-height:28px;padding:0 14px;font-size:12px}
+body:not(#_):not(#__).recurring-page .expense-actions .btn-icon{width:30px;height:30px;min-height:0}
+
+/* Add a recurring entry card */
+body:not(#_):not(#__).recurring-page .r-add{padding:6px 12px;border-radius:14px}
+body:not(#_):not(#__).recurring-page .r-add summary{min-height:32px;font-size:14px}
+body:not(#_):not(#__).recurring-page .r-add[open] summary{margin-bottom:6px}
+body:not(#_):not(#__).recurring-page .r-add .auth-field{margin-bottom:8px}
+body:not(#_):not(#__).recurring-page .r-add .label{margin-bottom:3px}
+body:not(#_):not(#__).recurring-page .r-add .input{min-height:40px}
+body:not(#_):not(#__).recurring-page .r-add .btn-primary{min-height:42px}
+body:not(#_):not(#__).recurring-page .r-add .hint{margin-top:3px;font-size:11px}
+</style>
 </style>
 </head>
 <body class="has-chrome no-fab recurring-page">

@@ -99,6 +99,31 @@
       body.help-page .brand-mark, body.help-page .step-num, body.help-page .legal-section-num { background:#022a5b; color:#fff; }
     </style>
     <link rel="stylesheet" href="/static/css/pro.css?v=5">
+
+    <style id="slim">
+/* Step cards */
+body:not(#_):not(#__).help-page .step-list{gap:6px;margin-bottom:12px}
+body:not(#_):not(#__).help-page .step{gap:9px;padding:8px 10px;border-radius:12px}
+body:not(#_):not(#__).help-page .step-num{width:24px;height:24px;border-radius:7px;font-size:12px}
+body:not(#_):not(#__).help-page .step-title{font-size:13.5px;margin-bottom:1px}
+body:not(#_):not(#__).help-page .step-text{font-size:12px;line-height:1.35}
+
+/* Page cards and Contact support */
+body:not(#_):not(#__).help-page .feature-grid{gap:6px;margin-bottom:12px}
+body:not(#_):not(#__).help-page .feature-card{gap:10px;padding:6px 10px;border-radius:12px}
+body:not(#_):not(#__).help-page .feature-card .tile{width:30px;height:30px;border-radius:9px}
+body:not(#_):not(#__).help-page .feature-card .tile .icon{width:16px;height:16px}
+body:not(#_):not(#__).help-page .feature-title{font-size:13px}
+body:not(#_):not(#__).help-page .feature-desc{font-size:11px;line-height:1.3;margin-top:0}
+
+/* Welcome note and questions card */
+body:not(#_):not(#__).help-page .alert-brand{padding:8px 10px;margin-bottom:12px;border-radius:12px;font-size:12px}
+body:not(#_):not(#__).help-page .card{padding:6px 12px;margin-bottom:12px;border-radius:14px}
+body:not(#_):not(#__).help-page .faq-list{gap:4px}
+body:not(#_):not(#__).help-page .faq{padding-block:4px}
+body:not(#_):not(#__).help-page .faq summary{min-height:0;font-size:13px}
+body:not(#_):not(#__).help-page .faq .note{margin:4px 0 0;font-size:12px}
+</style>
 </head>
 <body class="has-chrome no-fab help-page">
     {{template "nav.html" .}}
