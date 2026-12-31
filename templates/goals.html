@@ -66,6 +66,27 @@
         .g-sheet form:invalid .g-btn { opacity:.5; }
     </style>
     <link rel="stylesheet" href="/static/css/pro.css?v=5">
+<style id="fintech-goals">
+body:not(#_):not(#__).goals-page .goals-hero{border:0;border-bottom:3px solid #f2bd30;border-radius:20px;padding:16px;color:#fff;background:linear-gradient(135deg,#0f5cad,#021c3f);box-shadow:0 16px 30px -20px rgba(2,28,63,.8)}
+body:not(#_):not(#__).goals-page .goals-hero :is(p,.goals-hero-title,.goals-hero-sub){color:#fff}
+body:not(#_):not(#__).goals-page .goals-hero-title{font-size:24px;font-weight:800}
+body:not(#_):not(#__).goals-page .goals-hero-progress{height:7px;border-radius:9px;background:rgba(255,255,255,.2);overflow:hidden}
+body:not(#_):not(#__).goals-page .goals-hero-progress span{display:block;height:100%;background:#f2bd30}
+body:not(#_):not(#__).goals-page .goal-group-card{border:0;border-radius:16px;background:var(--surface,#fff);box-shadow:0 10px 24px -18px rgba(2,42,91,.55);padding:12px}
+body:not(#_):not(#__).goals-page .goal-row{padding:9px 0;gap:10px}
+body:not(#_):not(#__).goals-page .goal-title{font-size:13.5px;font-weight:700}
+body:not(#_):not(#__).goals-page .goal-note{font-size:11.5px}
+body:not(#_):not(#__).goals-page .goal-meta{font-size:12px;font-weight:800;color:#0f5cad}
+body:not(#_):not(#__).goals-page .g-pct{padding:2px 9px;border-radius:99px;background:rgba(15,92,173,.1);font-size:12px;font-weight:800;color:#0f5cad}
+body:not(#_):not(#__).goals-page .g-btn{min-height:48px;border:0;border-radius:12px;font-weight:800;color:#fff;background:linear-gradient(135deg,#0f5cad,#021c3f)}
+body:not(#_):not(#__).goals-page .g-input{min-height:46px;border:1px solid transparent;border-radius:12px;background:#f2f5fa;box-shadow:none}
+body:not(#_):not(#__).goals-page .g-card{border:0;border-radius:16px;background:var(--surface,#fff);box-shadow:0 10px 24px -18px rgba(2,42,91,.55)}
+
+:root.dark body:not(#_):not(#__).goals-page :is(.a-panel .input,.a-panel .date-trigger,.r-add .input,.g-input){background:#12233f;color:#e8eef8}
+:root.dark body:not(#_):not(#__).goals-page :is(.goal-meta,.g-pct,.a-item .a-view,.r-add summary){color:#9ccaff}
+:root.dark body:not(#_):not(#__).goals-page .a-chips a:is([aria-current],.is-active,.active){background:#1b4a8c}
+:root.dark body:not(#_):not(#__).goals-page .r-add .label{color:#9fb0c8}
+</style>
 </head>
 <body class="has-chrome no-fab goals-page">
     {{template "nav.html" .}}

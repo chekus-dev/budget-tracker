@@ -31,6 +31,22 @@
       body.recurring-page .r-add[open] summary { margin-bottom:14px; }
     </style>
     <link rel="stylesheet" href="/static/css/pro.css?v=5">
+<style id="fintech-recurring">
+body:not(#_):not(#__).recurring-page .expense-row{border:0;border-radius:16px;background:var(--surface,#fff);box-shadow:0 10px 24px -18px rgba(2,42,91,.55);min-height:0;margin-bottom:8px;padding:10px 12px}
+body:not(#_):not(#__).recurring-page .expense-title{font-size:13.5px;font-weight:700}
+body:not(#_):not(#__).recurring-page .expense-meta{font-size:11px}
+body:not(#_):not(#__).recurring-page .expense-amount{font-weight:800}
+body:not(#_):not(#__).recurring-page .r-add{border:0;border-radius:16px;background:var(--surface,#fff);box-shadow:0 10px 24px -18px rgba(2,42,91,.55);padding:14px}
+body:not(#_):not(#__).recurring-page .r-add summary{font-weight:800;color:#0f5cad}
+body:not(#_):not(#__).recurring-page .r-add .label{font-size:11.5px;font-weight:700;color:#5b6b85}
+body:not(#_):not(#__).recurring-page .r-add .input{min-height:46px;border:1px solid transparent;border-radius:12px;background:#f2f5fa;box-shadow:none}
+body:not(#_):not(#__).recurring-page .r-add .btn-primary{min-height:48px;border:0;border-radius:12px;font-weight:800;color:#fff;background:linear-gradient(135deg,#0f5cad,#021c3f)}
+
+:root.dark body:not(#_):not(#__).recurring-page :is(.a-panel .input,.a-panel .date-trigger,.r-add .input,.g-input){background:#12233f;color:#e8eef8}
+:root.dark body:not(#_):not(#__).recurring-page :is(.goal-meta,.g-pct,.a-item .a-view,.r-add summary){color:#9ccaff}
+:root.dark body:not(#_):not(#__).recurring-page .a-chips a:is([aria-current],.is-active,.active){background:#1b4a8c}
+:root.dark body:not(#_):not(#__).recurring-page .r-add .label{color:#9fb0c8}
+</style>
 </head>
 <body class="has-chrome no-fab recurring-page">
     {{template "nav.html" .}}

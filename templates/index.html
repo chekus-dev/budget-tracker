@@ -403,6 +403,8 @@ body:not(#_).home-page .card{padding:12px}
         sync();
     })();
     </script>
+<style>body:not(#_):not(#__).home-page .topbar .account-trigger .trend-account-name::before{content:var(--greet,"Hi ")}body:not(#_):not(#__).home-page .topbar .account-trigger .trend-account-name{max-width:260px}</style>
+<script id="greet">(function(){var h=new Date().getHours(),g=h<5?"🌙 Good night":h<12?"☀️ Good morning":h<17?"🌤️ Good afternoon":h<21?"🌆 Good evening":"🌙 Good night";document.documentElement.style.setProperty("--greet",JSON.stringify(g+", "))})();</script>
 </body>
 </html>
 {{end}}
