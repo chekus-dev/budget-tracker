@@ -86,6 +86,13 @@ body:not(#_):not(#__).goals-page .g-card{border:0;border-radius:16px;background:
 :root.dark body:not(#_):not(#__).goals-page :is(.goal-meta,.g-pct,.a-item .a-view,.r-add summary){color:#9ccaff}
 :root.dark body:not(#_):not(#__).goals-page .a-chips a:is([aria-current],.is-active,.active){background:#1b4a8c}
 :root.dark body:not(#_):not(#__).goals-page .r-add .label{color:#9fb0c8}
+/* Let the Create Goal screen rise above the nav bar */
+body:not(#_):not(#__).goals-page:has(#goal-add-wrap[open]) .app-main { isolation: auto; }
+body.goals-page .g-sheet { z-index: 200; }
+
+/* Keep the footer button on screen while the fields scroll */
+body.goals-page .g-scroll { min-height: 0; }
+body.goals-page .g-foot { flex-shrink: 0; }
 </style>
 </head>
 <body class="has-chrome no-fab goals-page">
