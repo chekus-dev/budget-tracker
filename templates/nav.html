@@ -66,6 +66,14 @@
   :root.dark #add-modal #add-form .input:not(#add-amount),
   :root.dark #add-modal #add-form .date-trigger { background:#12233f; color:#e8eef8; }
   :root.dark #add-modal #add-form .label:not([for="add-amount"]) { color:#9fb0c8; }
+
+  /* Keep the animation and blur, but make them quick */
+#add-modal, #add-modal::before, #add-modal .modal-panel {
+    animation-duration: 150ms !important;
+    animation-delay: 0s !important;
+    transition-duration: 150ms !important;
+    transition-delay: 0s !important;
+}
 </style>
 
 {{if .Username}}
