@@ -230,6 +230,15 @@
 
 <script id="nav-photo">(function(){var u="/account/avatar?t="+Date.now(),i=new Image();i.onload=function(){document.querySelectorAll(".trend-avatar").forEach(function(a){a.style.setProperty("background","url("+u+") center/cover","important");a.style.setProperty("color","transparent","important");a.style.setProperty("-webkit-text-fill-color","transparent","important")})};i.src=u})();</script>
 <script src="/static/app.js?v=7" defer></script>
+<script type="speculationrules">
+{
+  "prefetch": [{
+    "source": "list",
+    "urls": ["/", "/trends", "/goals", "/archive", "/settings", "/help", "/recurring", "/support"],
+    "eagerness": "moderate"
+  }]
+}
+</script>
 {{end}}
 
 
