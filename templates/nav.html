@@ -74,6 +74,10 @@
     transition-duration: 0ms !important;
     transition-delay: 0s !important;
 }
+
+/* Remove the outer calendar button */
+#add-modal #add-form .date-trigger { display:none !important; }
+#add-modal #add-form #add-date { width:100%; }
 </style>
 
 {{if .Username}}
