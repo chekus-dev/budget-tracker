@@ -596,6 +596,7 @@ func main() {
 	mux.HandleFunc("/reset-password", resetPasswordHandler)
 
 	setupBilling(mux)
+	setupMonthlyLimits()
 	setupOffline(mux)
 	setupAvatar(mux)
 	setupSupabaseLinks(mux)
@@ -1725,6 +1726,11 @@ func loadSettings(userID int) (SettingsData, error) {
 	if categoriesStr != "" {
 		s.Categories = normalizeCategories(strings.Split(categoriesStr, ","))
 	}
+	limit, err := monthlyLimit(userID, currentMonth())
+	if err != nil {
+		return s, err
+	}
+	s.BudgetLimit = limit
 	return s, nil
 }
 
@@ -1734,7 +1740,7 @@ type settingsExecer interface {
 
 func upsertSettings(exec settingsExecer, userID int, s SettingsData) (sql.Result, error) {
 	s.Categories = normalizeCategories(s.Categories)
-	return exec.Exec(`
+	result, err := exec.Exec(`
 		INSERT INTO settings (user_id, budget_limit, currency, categories)
 		VALUES ($1, $2, $3, $4)
 		ON CONFLICT (user_id) DO UPDATE SET
@@ -1742,52 +1748,15 @@ func upsertSettings(exec settingsExecer, userID int, s SettingsData) (sql.Result
 			currency = EXCLUDED.currency,
 			categories = EXCLUDED.categories
 	`, userID, s.BudgetLimit, s.Currency, strings.Join(s.Categories, ","))
+	if err != nil {
+		return result, err
+	}
+	_, err = exec.Exec(upsertMonthLimit, userID, currentMonth(), "", s.BudgetLimit)
+	return result, err
 }
 
 func saveSettings(userID int, s SettingsData) error {
 	_, err := upsertSettings(db, userID, s)
-	return err
-}
-
-func saveCategoryBudgets(userID int, categories []string, limits []float64) error {
-	tx, err := db.Begin()
-	if err != nil {
-		return err
-	}
-	defer tx.Rollback()
-
-	if _, err := tx.Exec("DELETE FROM category_budgets WHERE user_id = $1", userID); err != nil {
-		return err
-	}
-
-	for i, category := range categories {
-		var limit float64
-		if i < len(limits) {
-			limit = limits[i]
-		}
-		if limit <= 0 {
-			if _, err := tx.Exec(
-				"DELETE FROM category_budgets WHERE user_id = $1 AND category = $2",
-				userID, category,
-			); err != nil {
-				return err
-			}
-			continue
-		}
-		if _, err := tx.Exec(`
-			INSERT INTO category_budgets (user_id, category, limit_amount)
-			VALUES ($1, $2, $3)
-			ON CONFLICT (user_id, category) DO UPDATE SET limit_amount = EXCLUDED.limit_amount
-		`, userID, category, limit); err != nil {
-			return err
-		}
-	}
-
-	return tx.Commit()
-}
-
-func clearCategoryBudgets(userID int) error {
-	_, err := db.Exec("DELETE FROM category_budgets WHERE user_id = $1", userID)
 	return err
 }
 
@@ -1892,11 +1861,16 @@ func loadExpensesByMonth(userID int, month string) (PageData, error) {
 	if err != nil {
 		return PageData{}, err
 	}
+	viewLimit, err := monthlyLimit(userID, month)
+	if err != nil {
+		return PageData{}, err
+	}
+
 
 	return PageData{
 		Expenses: expenses, Spent: spent, Received: received,
 		CurrentMonth: currentMonth(), PrevMonth: addMonth(month, -1), NextMonth: addMonth(month, 1),
-		BudgetLimit: settings.BudgetLimit, Categories: settings.Categories,
+		BudgetLimit: viewLimit, Categories: settings.Categories,
 		CategoryBudgets: budgets,
 		PageChrome: PageChrome{
 			Month:          month,
@@ -1905,11 +1879,11 @@ func loadExpensesByMonth(userID int, month string) (PageData, error) {
 	}, nil
 }
 
-func categoryLimits(userID int) (map[string]float64, error) {
+func categoryLimitsFor(userID int, month string) (map[string]float64, error) {
 	rows, err := db.Query(
-		`SELECT category, limit_amount FROM category_budgets
-		 WHERE user_id = $1 AND limit_amount > 0`,
-		userID,
+		`SELECT category, amount FROM monthly_limits
+		 WHERE user_id = $1 AND month = $2 AND category <> '' AND amount > 0`,
+		userID, month,
 	)
 	if err != nil {
 		return nil, err
@@ -1929,7 +1903,7 @@ func categoryLimits(userID int) (map[string]float64, error) {
 }
 
 func categoryBudgetProgress(userID int, month string, order []string) ([]CategoryBudget, error) {
-	limits, err := categoryLimits(userID)
+	limits, err := categoryLimitsFor(userID, month)
 	if err != nil {
 		return nil, err
 	}
