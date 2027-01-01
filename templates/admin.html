@@ -51,6 +51,7 @@
         .badge.is-active { background: var(--safe-soft); color: var(--safe-ink); border-color: color-mix(in srgb, var(--safe) 20%, transparent); }
         .badge.is-inactive { background: var(--surface-3); color: var(--ink-muted); border-color: var(--line); }
         .badge.is-note { background: var(--near-soft); color: var(--near-ink); border-color: color-mix(in srgb, var(--near) 20%, transparent); }
+    .u-photo{float:left;position:relative;overflow:hidden;display:grid;place-items:center;width:36px;height:36px;margin-right:10px;border-radius:50%;background:var(--surface-3);font-weight:600}.u-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
     </style>
 </head>
 <body class="admin-page" style="background: var(--canvas);">
@@ -105,7 +106,7 @@
                     <tr onclick="window.location='/admin/users/{{.ID}}'">
                         <td class="u-id">#{{.ID}}</td>
                         <td>
-                            <div class="u-name">{{.Username}} {{if .HasNote}}<span class="badge is-note" style="margin-left:6px">Note</span>{{end}}</div>
+                            <span class="u-photo">{{printf "%.1s" .Username}}<img src="/admin/avatar/{{.ID}}" alt="" loading="lazy" onerror="this.remove()"></span><div class="u-name">{{.Username}} {{if .HasNote}}<span class="badge is-note" style="margin-left:6px">Note</span>{{end}}</div>
                             <div class="u-email">{{.Email}}</div>
                         </td>
                         <td class="num">{{.LastSeenAt}}</td>

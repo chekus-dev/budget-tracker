@@ -35,6 +35,7 @@ func setupAvatar(mux *http.ServeMux) {
 		}
 	}
 	mux.HandleFunc("/account/avatar", requireAuth(avatarHandler))
+	mux.HandleFunc("/admin/avatar/", requireAdmin(adminAvatarHandler))
 }
 
 func avatarHandler(w http.ResponseWriter, r *http.Request) {
