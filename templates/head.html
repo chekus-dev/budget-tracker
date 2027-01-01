@@ -84,4 +84,50 @@
 
 
 <script src="/static/js/app.js" defer></script>
+<style>
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root) { animation:160ms ease both page-out; }
+  ::view-transition-new(root) { animation:220ms ease both page-in; }
+  @keyframes page-out { to { opacity:0; transform:scale(.98); } }
+  @keyframes page-in { from { opacity:0; transform:translateY(10px); } }
+
+  #loader { position:fixed; inset:0; z-index:9999; pointer-events:none; }
+  #loader .bar { position:absolute; top:env(safe-area-inset-top,0px); left:0; width:100%; height:4px; transform-origin:left;
+    background:linear-gradient(90deg,#f2bd30,#fff3c4,#3ea0ff,#f2bd30); background-size:200% 100%;
+    box-shadow:0 0 12px #f2bd30; animation:grow 4s cubic-bezier(.1,.8,.2,1) forwards, shine .9s linear infinite; }
+  #loader .veil { position:absolute; inset:0; display:grid; place-items:center; background:rgba(2,28,63,.25);
+    -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px); opacity:0; animation:appear .2s .3s forwards; }
+  #loader .coin { position:relative; display:grid; place-items:center; width:72px; height:72px; border-radius:50%;
+    background:linear-gradient(135deg,#0f5cad,#021c3f); color:#fff; font:800 28px system-ui; box-shadow:0 14px 30px -10px #021c3f; }
+  #loader .coin::before { content:""; position:absolute; inset:-7px; border-radius:50%; border:4px solid transparent;
+    border-top-color:#f2bd30; border-right-color:#f2bd30; animation:spin .8s linear infinite; }
+  @keyframes grow { from { transform:scaleX(.15); } to { transform:scaleX(.95); } }
+  @keyframes shine { to { background-position:-200% 0; } }
+  @keyframes appear { to { opacity:1; } }
+  @keyframes spin { to { transform:rotate(1turn); } }
+  @media (prefers-reduced-motion:reduce) { #loader .coin::before, #loader .bar { animation:none; } ::view-transition-old(root), ::view-transition-new(root) { animation:none; } }
+</style>
+<script>
+(function () {
+  function hide() { var l = document.getElementById('loader'); if (l) l.remove(); }
+  function show() {
+    if (document.getElementById('loader')) return;
+    var l = document.createElement('div');
+    l.id = 'loader';
+    l.setAttribute('aria-hidden', 'true');
+    l.innerHTML = '<div class="veil"><div class="coin">₦</div></div><div class="bar"></div>';
+    document.body.appendChild(l);
+    setTimeout(hide, 15000); // never stays stuck
+  }
+  window.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a || e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    if (a.target === '_blank' || a.hasAttribute('download') || a.origin !== location.origin) return;
+    if (a.getAttribute('href').charAt(0) === '#') return;
+    show();
+  });
+  window.addEventListener('submit', function (e) { if (!e.defaultPrevented) show(); });
+  window.addEventListener('pageshow', hide);
+})();
+</script>
 {{end}}
