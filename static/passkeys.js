@@ -80,12 +80,27 @@
     }).then(function () { btn.disabled = false; });
   }
 
+  // Fetch the challenge early, so a tap can open the prompt at once.
+  var ready = null, readyAt = 0;
+  function prepare() {
+    readyAt = Date.now();
+    ready = post('/passkeys/login/begin');
+    ready.catch(function () { ready = null; });
+  }
+  // Use each challenge once, and replace one older than 4 minutes.
+  function challenge() {
+    if (!ready || Date.now() - readyAt > 240000) prepare();
+    var p = ready;
+    ready = null;
+    return p;
+  }
+
   function login(btn) {
     var saved = null;
     try { saved = JSON.parse(localStorage.getItem('bt-bio-cred')); } catch (e) {}
     btn.disabled = true;
     say('');
-    post('/passkeys/login/begin').then(function (opts) {
+    challenge().then(function (opts) {
       var pk = opts.publicKey;
       pk.challenge = b64uToBuf(pk.challenge);
       (pk.allowCredentials || []).forEach(function (c) { c.id = b64uToBuf(c.id); });
@@ -93,6 +108,7 @@
       return navigator.credentials.get({ publicKey: pk });
     }).then(function (cred) {
       var r = cred.response;
+      say('Signing you in…');
       return post('/passkeys/login/finish', {
         id: cred.id,
         rawId: bufToB64u(cred.rawId),
@@ -130,6 +146,7 @@
     if (signin) {
       signin.style.display = '';
       signin.addEventListener('click', function () { login(signin); });
+      prepare();
     }
   }
 
