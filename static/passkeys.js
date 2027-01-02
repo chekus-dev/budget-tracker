@@ -74,6 +74,7 @@
         clientExtensionResults: cred.getClientExtensionResults ? cred.getClientExtensionResults() : {}
       });
     }).then(function () {
+      try { localStorage.setItem('bt-passkey', '1'); } catch (e) {}
       say('Done. You can now sign in with your fingerprint on this device.');
     }).catch(function (e) {
       say(friendly(e));
@@ -123,6 +124,7 @@
         clientExtensionResults: cred.getClientExtensionResults ? cred.getClientExtensionResults() : {}
       });
     }).then(function (j) {
+      try { localStorage.setItem('bt-passkey', '1'); } catch (e) {}
       window.location.href = j.redirect || '/';
     }).catch(function (e) {
       say(friendly(e));
@@ -146,6 +148,13 @@
     if (signin) {
       signin.style.display = '';
       signin.addEventListener('click', function () { login(signin); });
+      // Open the prompt by itself on a device that has used it before.
+      var used = null;
+      try { used = localStorage.getItem('bt-passkey') || localStorage.getItem('bt-bio-cred'); } catch (e) {}
+      if (used) setTimeout(function () {
+        if (document.activeElement) document.activeElement.blur(); // no keyboard
+        if (!signin.disabled) login(signin);
+      }, 100);
       prepare();
     }
   }
